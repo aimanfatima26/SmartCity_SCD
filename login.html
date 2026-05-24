@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — SmartCity IMS</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      background: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 100%);
+      height: 100vh;
+      display: flex;
+      align-items: center; justify-content: center;
+      overflow: hidden;
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .auth-container {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      padding: 0 20px;
+      z-index: 1;
+    }
+    .auth-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 20px;
+      padding: 32px 32px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      animation: cardEntrance 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+    .auth-logo {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .auth-logo-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--primary), #8b5cf6);
+      color: white;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.25);
+    }
+    .auth-logo h2 {
+      font-weight: 800;
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+      color: #1e293b;
+    }
+    .auth-toggle {
+      display: flex;
+      background: rgba(15, 23, 42, 0.04);
+      border-radius: 12px;
+      padding: 5px;
+      margin-bottom: 20px;
+    }
+    .auth-toggle button {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: var(--text-muted);
+    }
+    .auth-toggle button.active {
+      background: white;
+      color: var(--primary);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .icon-input-wrap {
+      position: relative;
+      margin-top: 8px;
+    }
+    .icon-input-wrap i {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      pointer-events: none;
+      transition: color 0.3s ease;
+    }
+    .icon-input-wrap input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(0,0,0,0.08);
+      background: rgba(255,255,255,0.9);
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      outline: none;
+      box-sizing: border-box;
+    }
+    .icon-input-wrap input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+      background: white;
+    }
+    .icon-input-wrap:focus-within i {
+      color: var(--primary);
+    }
+
+    .sc-btn-primary {
+      background: linear-gradient(135deg, var(--primary), #4f46e5);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+      border: none;
+      color: white;
+      width: 100%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 8px;
+    }
+    .sc-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
+    }
+    .sc-btn-primary:active {
+      transform: translateY(0);
+    }
+    
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      z-index: 0;
+      opacity: 0.6;
+    }
+    .blob-1 {
+      width: 400px;
+      height: 400px;
+      background: rgba(37, 99, 235, 0.3);
+      top: -100px;
+      left: -100px;
+    }
+    .blob-2 {
+      width: 350px;
+      height: 350px;
+      background: rgba(139, 92, 246, 0.3);
+      bottom: -50px;
+      right: -100px;
+    }
+
+    @keyframes cardEntrance {
+      from { opacity: 0; transform: translateY(30px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">
+        <i class="bi bi-buildings-fill"></i>
+      </div>
+      <h2>SmartCity IMS</h2>
+      <p class="text-muted" style="margin-top:0;">Issue Management System</p>
+    </div>
+
+    <div class="auth-toggle" id="role-toggle">
+      <button class="active" onclick="setRole('Citizen')">Citizen</button>
+      <button onclick="setRole('Admin')">Admin</button>
+    </div>
+
+    <form id="login-form" onsubmit="handleLogin(event)">
+      <div class="form-group" style="margin-bottom: 16px;">
+        <label style="font-size: 0.8rem; font-weight: 600; color: #64748b; margin-left: 4px; display: block; text-transform: uppercase; letter-spacing: 0.5px;">Email Address</label>
+        <div class="icon-input-wrap">
+          <i class="bi bi-envelope"></i>
+          <input type="email" id="email" placeholder="name@example.com" required />
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom: 16px;">
+        <label style="font-size: 0.8rem; font-weight: 600; color: #64748b; margin-left: 4px; display: block; text-transform: uppercase; letter-spacing: 0.5px;">Password</label>
+        <div class="icon-input-wrap">
+          <i class="bi bi-lock"></i>
+          <input type="password" id="password" placeholder="••••••••" required />
+        </div>
+      </div>
+      
+      <div class="d-flex justify-content-between align-items-center" style="margin-bottom: 24px; padding: 0 4px;">
+        <label class="d-inline-flex align-items-center gap-8 cursor-pointer small" style="color: #64748b; font-weight: 500; cursor: pointer;">
+          <input type="checkbox" style="width:16px;height:16px; accent-color: var(--primary); cursor: pointer; margin:0;"> Remember me
+        </label>
+        <a href="#" class="small fw-600" style="color: var(--primary); text-decoration: none;">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="sc-btn-primary" id="login-btn">
+        Sign In
+      </button>
+    </form>
+
+    <div class="text-center" style="margin-top: 24px; text-align: center;">
+      <p style="color: #64748b; font-size: 0.9rem;">
+        Don't have an account? <a href="signup.html" style="color: var(--primary); font-weight: 600; text-decoration: none;">Create Account</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script>
+  let selectedRole = 'Citizen';
+
+  function setRole(role) {
+    selectedRole = role;
+    document.querySelectorAll('#role-toggle button').forEach(btn => {
+      btn.classList.toggle('active', btn.innerText === role);
+    });
+  }
+
+  async function handleLogin(e) {
+    e.preventDefault();
+    const btn = document.getElementById('login-btn');
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm" style="margin-right: 8px;"></span>Signing in...';
+
+    try {
+      const session = await Auth.login(email, password);
+      
+      // Basic Role Validation (Session role from backend)
+      if (session.role !== selectedRole) {
+          Auth.logout(); // Clear invalid role session
+          throw new Error(`Invalid credentials for ${selectedRole} portal.`);
+      }
+
+      window.location.href = session.role === 'Admin' ? 'index.html' : 'user/index.html';
+
+    } catch (err) {
+      console.error('Login Error:', err);
+      alert(err.message);
+      btn.disabled = false;
+      btn.innerText = 'Sign In';
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Dashboard — SmartCity IMS</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="../css/sidebar.css?v=4" />
+  <link rel="stylesheet" href="../css/style.css?v=4" />
+  <style>
+    /* User specific tweaks */
+    .profile-card {
+      overflow: hidden;
+      padding: 0;
+      border-radius: 20px;
+      display: block;
+      text-align: center;
+    }
+    .profile-cover {
+      height: 130px;
+      background: linear-gradient(135deg, var(--primary), #8b5cf6, #ec4899);
+      background-size: 200% 200%;
+      animation: gradientBg 6s ease infinite;
+      width: 100%;
+      position: relative;
+    }
+    @keyframes gradientBg {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .profile-body {
+      padding: 0 32px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: -65px;
+    }
+    .profile-card .avatar-big {
+      width: 130px; height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 6px solid var(--card-bg);
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      z-index: 2;
+      background: var(--bg);
+    }
+    .profile-details-list {
+      width: 100%;
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .profile-detail-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 20px;
+      background: rgba(15, 23, 42, 0.02);
+      border-radius: 16px;
+      border: 1px solid rgba(15, 23, 42, 0.05);
+      transition: all 0.3s ease;
+    }
+    .profile-detail-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+      background: var(--card-bg);
+      border-color: rgba(37, 99, 235, 0.2);
+    }
+    .profile-detail-icon {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      background: var(--card-bg);
+      color: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+    }
+    .profile-detail-item:hover .profile-detail-icon {
+      background: linear-gradient(135deg, var(--primary), #8b5cf6);
+      color: white;
+      box-shadow: 0 8px 16px rgba(37, 99, 235, 0.3);
+    }
+    .profile-detail-text {
+      flex: 1;
+      text-align: left;
+    }
+    .profile-detail-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 3px;
+    }
+    .profile-detail-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+      line-height: 1.4;
+    }
+    .activity-item {
+      display: flex;
+      gap: 15px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .activity-item:last-child { border-bottom: none; }
+    .activity-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body class="is-loading">
+<script src="../js/auth.js"></script>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="bi bi-building-gear"></i></div>
+    <div class="brand-text">
+      <span class="brand-name">SmartCity IMS</span>
+      <span class="brand-sub">User Portal</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main</div>
+    <a class="nav-item" href="index.html" data-page="index.html" data-tooltip="Dashboard">
+      <div class="nav-icon"><i class="bi bi-person-circle"></i></div>
+      <span class="nav-label">Profile / Home</span>
+    </a>
+    <a class="nav-item" href="issues.html" data-page="issues.html" data-tooltip="My Issues"><div class="nav-icon"><i class="bi bi-exclamation-square"></i></div><span class="nav-label">My Issues</span></a>
+    <a class="nav-item" href="report-issue.html" data-tooltip="Report Issue"><div class="nav-icon"><i class="bi bi-megaphone"></i></div><span class="nav-label">Report Issue</span></a>
+    <a class="nav-item" href="analytics.html" data-page="analytics.html" data-tooltip="My Stats"><div class="nav-icon"><i class="bi bi-graph-up-arrow"></i></div><span class="nav-label">My Stats</span></a>
+
+    <div class="nav-section-label">System</div>
+    <a class="nav-item" href="settings.html" data-page="settings.html" data-tooltip="Settings">
+      <div class="nav-icon"><i class="bi bi-gear-fill"></i></div>
+      <span class="nav-label">Settings</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="avatar-initials" style="width:40px;height:40px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-right:12px">U</div>
+    <div class="admin-info">
+      <div class="admin-name profile-name">User Name</div>
+      <div class="admin-role profile-role">Resident Citizen</div>
+    </div>
+  </div>
+</aside>
+
+<!-- Navbar -->
+<header class="top-navbar" id="top-navbar">
+  <button class="navbar-toggle" id="sidebar-toggle"><i class="bi bi-list"></i></button>
+  <div class="navbar-spacer"></div>
+  <div class="navbar-actions">
+    <button class="nav-action-btn" id="theme-toggle" onclick="SCU.toggleTheme()" title="Toggle Theme"><i class="bi bi-moon-fill"></i></button>
+    
+    <!-- Notifications -->
+    <div class="nav-notif-wrapper">
+      <button class="nav-action-btn" id="notif-btn" title="Notifications">
+        <i class="bi bi-bell"></i>
+        <span class="notif-dot" style="display:none"></span>
+      </button>
+      <div class="notif-dropdown" id="notif-dropdown">
+        <div class="notif-dropdown-header">
+          <span>Notifications</span>
+          <button class="sc-btn-link" onclick="SCU.markAllRead()">Mark all as read</button>
+        </div>
+        <div class="notif-list" id="notif-list">
+          <div class="notif-empty">No new notifications</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="navbar-profile">
+      <div class="avatar-initials" style="width:32px;height:32px;border-radius:50%;background:var(--primary-light);color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8rem">U</div>
+      <span class="profile-name" id="nav-profile-name">User</span>
+    </div>
+    <button class="sc-btn sc-btn-sm sc-btn-danger" style="padding:6px 12px" title="Logout" onclick="Auth.logout()"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</header>
+
+<!-- Main -->
+<main class="main-content" id="main-content">
+  <div class="page-container">
+    <div class="page-header">
+      <h1><i class="bi bi-person-workspace"></i> User Profile Dashboard</h1>
+      <p>Manage your reports, track progress, and view your city contribution</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns: 1fr 2fr; gap: 24px; margin-bottom: 28px;">
+      <!-- Profile Column -->
+      <div class="sc-card profile-card">
+        <div class="profile-cover"></div>
+        <div class="profile-body">
+          <div class="avatar-initials avatar-big" style="color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:3rem;">U</div>
+          <h4 class="fw-800 profile-name" id="profile-name-display" style="font-size: 1.4rem;">User Name</h4>
+          <p class="text-muted" style="margin-top:4px; font-weight:500;">
+            <span class="profile-role" style="background: rgba(37,99,235,0.1); padding: 4px 10px; border-radius: 20px; color: var(--primary); font-size: 0.8rem; font-weight: 700;">Resident Citizen</span> 
+            <span style="margin: 0 6px;">•</span> 
+            <span id="profile-id-display" style="font-family: monospace; font-weight: 700; opacity: 0.8; font-size: 0.9rem;">USR-000</span>
+          </p>
+          
+          <div class="profile-details-list">
+            <div class="profile-detail-item">
+              <div class="profile-detail-icon"><i class="bi bi-envelope-fill"></i></div>
+              <div class="profile-detail-text">
+                <div class="profile-detail-label">Email Address</div>
+                <div class="profile-detail-value" id="profile-email">user@example.com</div>
+              </div>
+            </div>
+            
+            <div class="profile-detail-item">
+              <div class="profile-detail-icon"><i class="bi bi-telephone-fill"></i></div>
+              <div class="profile-detail-text">
+                <div class="profile-detail-label">Phone Number</div>
+                <div class="profile-detail-value" id="profile-phone">Not provided</div>
+              </div>
+            </div>
+            
+            <div class="profile-detail-item">
+              <div class="profile-detail-icon"><i class="bi bi-geo-alt-fill"></i></div>
+              <div class="profile-detail-text">
+                <div class="profile-detail-label">Current Address</div>
+                <div class="profile-detail-value" id="profile-address">Not provided</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats & Activity Column -->
+      <div>
+        <!-- KPI Cards Row -->
+        <div style="display:grid;grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 24px;">
+           <div class="kpi-card kpi-blue">
+             <div class="kpi-icon"><i class="bi bi-file-earmark-text"></i></div>
+             <div class="kpi-value" id="user-total-count">0</div>
+             <div class="kpi-label">Reported</div>
+           </div>
+           <div class="kpi-card kpi-green">
+             <div class="kpi-icon"><i class="bi bi-check-all"></i></div>
+             <div class="kpi-value" id="user-resolved-pct">0%</div>
+             <div class="kpi-label">Resolved</div>
+           </div>
+           <div class="kpi-card kpi-amber">
+             <div class="kpi-icon"><i class="bi bi-hourglass-split"></i></div>
+             <div class="kpi-value" id="user-pending-count">0</div>
+             <div class="kpi-label">Pending</div>
+           </div>
+        </div>
+
+        <!-- Recent Activity Feed -->
+        <div class="sc-card">
+          <div class="card-header-styled">
+            <h5><i class="bi bi-activity text-primary"></i> Recent Activity</h5>
+          </div>
+          <div class="card-body-pad" id="activity-feed-container">
+            <!-- Items injected by JS -->
+            <div class="empty-state"><i class="bi bi-clock-history"></i>No recent activity.</div>
+          </div>
+        </div>
+
+        <!-- Quick Actions Card -->
+        <div class="sc-card" style="margin-top: 24px;">
+          <div class="card-header-styled">
+            <h5><i class="bi bi-lightning-charge text-warning"></i> Quick Actions</h5>
+          </div>
+          <div class="card-body-pad d-flex flex-column gap-12">
+            <button class="sc-btn sc-btn-primary w-100" onclick="window.location='report-issue.html'">
+              <i class="bi bi-megaphone-fill"></i> Report New Issue
+            </button>
+            <button class="sc-btn sc-btn-ghost w-100" onclick="window.location='analytics.html'">
+              <i class="bi bi-graph-up-arrow"></i> View My Stats
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overview Stats Chart Section -->
+    <div class="sc-card">
+      <div class="card-header-styled">
+        <h5><i class="bi bi-bar-chart-fill text-secondary"></i> My Reporting Trend (Last 7 Days)</h5>
+      </div>
+      <div class="card-body-pad">
+         <div class="chart-container" style="height:280px">
+           <canvas id="user-trend-chart"></canvas>
+         </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="../js/user_app.js?v=7"></script>
+<script src="../js/user_dashboard.js?v=7"></script>
+</body>
+</html>

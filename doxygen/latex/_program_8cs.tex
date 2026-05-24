@@ -1,0 +1,286 @@
+\doxysection{D:\+/\+antigrav/\+smartcity/\+backend/\+\+Program.cs File Reference}
+\hypertarget{_program_8cs}{}\label{_program_8cs}\index{D:/antigrav/smartcity/backend/Program.cs@{D:/antigrav/smartcity/backend/Program.cs}}
+
+
+Entry point and configuration for the Smart City Issue Management API.  
+
+
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+using \doxymbox{\hyperlink{_program_8cs_ab57e0953d00f855184f62881b8a21633}{scope}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+builder.\+Services. \doxymbox{\hyperlink{_program_8cs_abdb535349deff5e5ae9cf60fd2899242}{Add\+Db\+Context$<$ Application\+Db\+Context $>$}} (options=$>$ options.\+Use\+Sql\+Server(builder.\+Configuration.\+Get\+Connection\+String("{}Default\+Connection"{}), sql=$>$ sql.\+Enable\+Retry\+On\+Failure(3)) .Configure\+Warnings(w=$>$ w.\+Ignore(Relational\+Event\+Id.\+Pending\+Model\+Changes\+Warning)))
+\item 
+builder.\+Services. \doxymbox{\hyperlink{_program_8cs_aee5382f312f45415dd72f12f5167b1ed}{Add\+Auto\+Mapper}} (typeof(Mapping\+Profile))
+\item 
+builder.\+Services. \doxymbox{\hyperlink{_program_8cs_af28a70e4e3146d0106efbb9b60bf5e94}{Add\+Scoped$<$ IAuth\+Service, Auth\+Service $>$}} ()
+\item 
+builder.\+Services. \doxymbox{\hyperlink{_program_8cs_afe1a29a5ec8f2a434f1f355de71764d5}{Add\+Scoped$<$ IUser\+Service, User\+Service $>$}} ()
+\item 
+builder.\+Services. \doxymbox{\hyperlink{_program_8cs_a46990f15e8130090db12bed5b29045a6}{Add\+Scoped$<$ IIssue\+Service, Issue\+Service $>$}} ()
+\item 
+builder.\+Services. \doxymbox{\hyperlink{_program_8cs_ab7e9d9896e871e24d343573afab7f485}{Add\+Scoped$<$ IDashboard\+Service, Dashboard\+Service $>$}} ()
+\item 
+builder.\+Services. \doxymbox{\hyperlink{_program_8cs_a8df924a3a698e5b5445021b1abc48982}{Add\+Scoped$<$ ISetting\+Service, Setting\+Service $>$}} ()
+\item 
+builder.\+Services. \doxymbox{\hyperlink{_program_8cs_a14393c1b98cdb48a0d4ea128f5dd23fc}{Add\+Authentication}} (options=$>$ \{ options.\+Default\+Authenticate\+Scheme=Jwt\+Bearer\+Defaults.\+Authentication\+Scheme;options.\+Default\+Challenge\+Scheme=Jwt\+Bearer\+Defaults.\+Authentication\+Scheme;\}) .Add\+Jwt\+Bearer(options
+\item 
+builder.\+Services. \doxymbox{\hyperlink{_program_8cs_ae5ec6d7548eaed13afc397f42272d5a8}{Add\+Authorization}} ()
+\item 
+builder.\+Services. \doxymbox{\hyperlink{_program_8cs_a4305bb2faf8e183ebf75cc8039714ca2}{Add\+Cors}} (options=$>$ \{ options.\+Add\+Policy("{}Smart\+City\+Policy"{}, policy=$>$ \{ policy .With\+Origins(\doxymbox{\hyperlink{_program_8cs_a5fb76f732565cf6cbcc6303ba7e0b525}{allowed\+Origins}}) .Allow\+Any\+Header() .Allow\+Any\+Method() .Allow\+Credentials();\});options.\+Add\+Policy("{}Allow\+All"{}, policy=$>$ policy.\+Allow\+Any\+Origin().Allow\+Any\+Header().Allow\+Any\+Method());\})
+\item 
+builder.\+Services. \doxymbox{\hyperlink{_program_8cs_a818a38a56b373ec7e70aeb9db7114a5a}{Add\+Controllers}} () .Add\+Json\+Options(opts
+\item 
+builder.\+Services. \doxymbox{\hyperlink{_program_8cs_a0d7859f9cad50e8e9fdf015100780e07}{Add\+Endpoints\+Api\+Explorer}} ()
+\item 
+builder.\+Services. \doxymbox{\hyperlink{_program_8cs_a520810daed9416bc00a6e54dcc71f334}{Add\+Swagger\+Gen}} (c=$>$ \{ c.\+Swagger\+Doc("{}v1"{}, new Open\+Api\+Info \{ Title="{}🏙️ Smart City Issue Management API"{}, Version="{}v1"{}, Description="{}Comprehensive REST API for urban problem reporting, analytics, and citizen engagement."{}, Contact=new Open\+Api\+Contact \{ Name="{}Smart City IT Support"{}, Email="{}support@smartcity.\+gov"{} \} \});c.\+Add\+Security\+Definition("{}Bearer"{}, new Open\+Api\+Security\+Scheme \{ Name="{}Authorization"{}, Type=Security\+Scheme\+Type.\+Api\+Key, Scheme="{}Bearer"{}, Bearer\+Format="{}JWT"{}, In=Parameter\+Location.\+Header, Description="{}Enter JWT token as:\+ Bearer \{your-\/token\}"{} \});c.\+Add\+Security\+Requirement(new Open\+Api\+Security\+Requirement \{ \{ new Open\+Api\+Security\+Scheme \{ Reference=new Open\+Api\+Reference \{ Type=Reference\+Type.\+Security\+Scheme, Id="{}Bearer"{} \} \}, Array.\+Empty$<$ string $>$() \} \});var xml\+File=\$"{}\{System.\+Reflection.\+Assembly.\+Get\+Executing\+Assembly().Get\+Name().Name\}.xml"{};var xml\+Path=Path.\+Combine(App\+Context.\+Base\+Directory, xml\+File);if(File.\+Exists(xml\+Path)) c.\+Include\+Xml\+Comments(xml\+Path);\})
+\item 
+app. \doxymbox{\hyperlink{_program_8cs_af6f72d752b2e73aa0292f74bd13237ab}{Use\+Authorization}} ()
+\item 
+app. \doxymbox{\hyperlink{_program_8cs_a9e2ee3170aa6279b68eefd1651f7d96c}{Map\+Controllers}} ()
+\item 
+app.\+Logger. \doxymbox{\hyperlink{_program_8cs_ad344ffecffb76cff1970311e7337bdde}{Log\+Information}} ("{}🚀 Smart City API is running and ready to handle urban reports."{})
+\item 
+app. \doxymbox{\hyperlink{_program_8cs_aaa3dbf02e269c3ef7e8546d290c6b3dd}{Run}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+var \doxymbox{\hyperlink{_program_8cs_a2f78352277081c620fd4cf92a5ce15e5}{builder}} = Web\+Application.\+Create\+Builder(args)
+\item 
+var \doxymbox{\hyperlink{_program_8cs_a842e350dbe960f667f64c579ff7d2fc1}{jwt\+Key}} = builder.\+Configuration\+["{}Jwt:\+\+Key"{}]\+!
+\item 
+var \doxymbox{\hyperlink{_program_8cs_aaab4fe0216631d737fde3af4dfd93141}{jwt\+Issuer}} = builder.\+Configuration\+["{}Jwt:\+\+Issuer"{}]\+!
+\item 
+var \doxymbox{\hyperlink{_program_8cs_a095be8e182e55b0fa674f870c57963f2}{jwt\+Audience}} = builder.\+Configuration\+["{}Jwt:\+\+Audience"{}]\+!
+\item 
+options. \doxymbox{\hyperlink{_program_8cs_afb3d9d112320f420a16d7431a20484be}{Events}}
+\item 
+var \doxymbox{\hyperlink{_program_8cs_a5fb76f732565cf6cbcc6303ba7e0b525}{allowed\+Origins}}
+\item 
+var \doxymbox{\hyperlink{_program_8cs_a7b225fcb720e4d5ed2bbf60e28a25e6d}{app}} = builder.\+Build()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Entry point and configuration for the Smart City Issue Management API. 
+
+This file is responsible for:\+
+\begin{DoxyItemize}
+\item Setting up the Web\+Application builder.
+\item Configuring Dependency Injection (DI) for Services, Database, and Mappings.
+\item Defining Security and Authentication (JWT).
+\item Setting up the Middleware Pipeline (CORS, Swagger, Routing).
+\item Initializing and Seeding the Database.
+\end{DoxyItemize}
+
+\begin{DoxyAuthor}{Author}
+Smart City Development Team 
+\end{DoxyAuthor}
+\begin{DoxyVersion}{Version}
+1.\+0 
+\end{DoxyVersion}
+\begin{DoxyDate}{Date}
+2024 
+\end{DoxyDate}
+
+
+\label{_program_8cs_doc-typedef-members}
+\Hypertarget{_program_8cs_doc-typedef-members}
+\doxysubsection{Typedef Documentation}
+\Hypertarget{_program_8cs_ab57e0953d00f855184f62881b8a21633}\index{Program.cs@{Program.cs}!scope@{scope}}
+\index{scope@{scope}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{scope}{scope}}
+{\footnotesize\ttfamily \label{_program_8cs_ab57e0953d00f855184f62881b8a21633} 
+using \doxymbox{\hyperlink{_program_8cs_ab57e0953d00f855184f62881b8a21633}{scope}}}
+
+
+
+\label{_program_8cs_doc-func-members}
+\Hypertarget{_program_8cs_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{_program_8cs_a14393c1b98cdb48a0d4ea128f5dd23fc}\index{Program.cs@{Program.cs}!AddAuthentication@{AddAuthentication}}
+\index{AddAuthentication@{AddAuthentication}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{AddAuthentication()}{AddAuthentication()}}
+{\footnotesize\ttfamily \label{_program_8cs_a14393c1b98cdb48a0d4ea128f5dd23fc} 
+builder.\+Services. Add\+Authentication (\begin{DoxyParamCaption}\item[{options}]{}{, }\item[{\{ options.\+Default\+Authenticate\+Scheme=Jwt\+Bearer\+Defaults.\+Authentication\+Scheme;options.\+Default\+Challenge\+Scheme=Jwt\+Bearer\+Defaults.\+Authentication\+Scheme;\}}]{}{}\end{DoxyParamCaption})}
+
+Configures JWT Bearer Authentication. Defines how tokens are validated (Issuer, Audience, Lifetime, and Signing Key). \Hypertarget{_program_8cs_ae5ec6d7548eaed13afc397f42272d5a8}\index{Program.cs@{Program.cs}!AddAuthorization@{AddAuthorization}}
+\index{AddAuthorization@{AddAuthorization}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{AddAuthorization()}{AddAuthorization()}}
+{\footnotesize\ttfamily \label{_program_8cs_ae5ec6d7548eaed13afc397f42272d5a8} 
+builder.\+Services. Add\+Authorization (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_program_8cs_aee5382f312f45415dd72f12f5167b1ed}\index{Program.cs@{Program.cs}!AddAutoMapper@{AddAutoMapper}}
+\index{AddAutoMapper@{AddAutoMapper}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{AddAutoMapper()}{AddAutoMapper()}}
+{\footnotesize\ttfamily \label{_program_8cs_aee5382f312f45415dd72f12f5167b1ed} 
+builder.\+Services. Add\+Auto\+Mapper (\begin{DoxyParamCaption}\item[{typeof(Mapping\+Profile)}]{}{}\end{DoxyParamCaption})}
+
+Registers Auto\+Mapper for Object-\/to-\/\+Object mapping. Scans the \textquotesingle{}Mapping\+Profile\textquotesingle{} class to find all map definitions. \Hypertarget{_program_8cs_a818a38a56b373ec7e70aeb9db7114a5a}\index{Program.cs@{Program.cs}!AddControllers@{AddControllers}}
+\index{AddControllers@{AddControllers}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{AddControllers()}{AddControllers()}}
+{\footnotesize\ttfamily \label{_program_8cs_a818a38a56b373ec7e70aeb9db7114a5a} 
+builder.\+Services. Add\+Controllers (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_program_8cs_a4305bb2faf8e183ebf75cc8039714ca2}\index{Program.cs@{Program.cs}!AddCors@{AddCors}}
+\index{AddCors@{AddCors}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{AddCors()}{AddCors()}}
+{\footnotesize\ttfamily \label{_program_8cs_a4305bb2faf8e183ebf75cc8039714ca2} 
+builder.\+Services. Add\+Cors (\begin{DoxyParamCaption}\item[{options}]{}{, }\item[{\{ options.\+Add\+Policy("{}Smart\+City\+Policy"{}, policy=$>$ \{ policy .With\+Origins(\doxymbox{\hyperlink{_program_8cs_a5fb76f732565cf6cbcc6303ba7e0b525}{allowed\+Origins}}) .Allow\+Any\+Header() .Allow\+Any\+Method() .Allow\+Credentials();\});options.\+Add\+Policy("{}Allow\+All"{}, policy=$>$ policy.\+Allow\+Any\+Origin().Allow\+Any\+Header().Allow\+Any\+Method());\}}]{}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em -\/} & Strict policy for production environments. Permissive policy for local development testing. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{_program_8cs_abdb535349deff5e5ae9cf60fd2899242}\index{Program.cs@{Program.cs}!AddDbContext$<$ ApplicationDbContext $>$@{AddDbContext$<$ ApplicationDbContext $>$}}
+\index{AddDbContext$<$ ApplicationDbContext $>$@{AddDbContext$<$ ApplicationDbContext $>$}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{AddDbContext$<$ ApplicationDbContext $>$()}{AddDbContext< ApplicationDbContext >()}}
+{\footnotesize\ttfamily \label{_program_8cs_abdb535349deff5e5ae9cf60fd2899242} 
+builder.\+Services. Add\+Db\+Context$<$ Application\+Db\+Context $>$ (\begin{DoxyParamCaption}\item[{options}]{}{, }\item[{options.}]{Use\+Sql\+Server}{builder.\+Configuration.\+Get\+Connection\+String("{}\+Default\+Connection"{}), sql=$>$ sql.\+Enable\+Retry\+On\+Failure(3)) .\+Configure\+Warnings(w=$>$ w.\+Ignore(\+Relational\+Event\+Id.\+Pending\+Model\+Changes\+Warning)}\end{DoxyParamCaption})}
+
+Configures the SQL Server Database Context. Uses \textquotesingle{}Default\+Connection\textquotesingle{} from appsettings.\+json and enables retry logic for resilience. \Hypertarget{_program_8cs_a0d7859f9cad50e8e9fdf015100780e07}\index{Program.cs@{Program.cs}!AddEndpointsApiExplorer@{AddEndpointsApiExplorer}}
+\index{AddEndpointsApiExplorer@{AddEndpointsApiExplorer}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{AddEndpointsApiExplorer()}{AddEndpointsApiExplorer()}}
+{\footnotesize\ttfamily \label{_program_8cs_a0d7859f9cad50e8e9fdf015100780e07} 
+builder.\+Services. Add\+Endpoints\+Api\+Explorer (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_program_8cs_af28a70e4e3146d0106efbb9b60bf5e94}\index{Program.cs@{Program.cs}!AddScoped$<$ IAuthService, AuthService $>$@{AddScoped$<$ IAuthService, AuthService $>$}}
+\index{AddScoped$<$ IAuthService, AuthService $>$@{AddScoped$<$ IAuthService, AuthService $>$}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{AddScoped$<$ IAuthService, AuthService $>$()}{AddScoped< IAuthService, AuthService >()}}
+{\footnotesize\ttfamily \label{_program_8cs_af28a70e4e3146d0106efbb9b60bf5e94} 
+builder.\+Services. Add\+Scoped$<$ IAuth\+Service, Auth\+Service $>$ (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Registers application services with a \textquotesingle{}Scoped\textquotesingle{} lifetime. A new instance is created per HTTP request. \Hypertarget{_program_8cs_ab7e9d9896e871e24d343573afab7f485}\index{Program.cs@{Program.cs}!AddScoped$<$ IDashboardService, DashboardService $>$@{AddScoped$<$ IDashboardService, DashboardService $>$}}
+\index{AddScoped$<$ IDashboardService, DashboardService $>$@{AddScoped$<$ IDashboardService, DashboardService $>$}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{AddScoped$<$ IDashboardService, DashboardService $>$()}{AddScoped< IDashboardService, DashboardService >()}}
+{\footnotesize\ttfamily \label{_program_8cs_ab7e9d9896e871e24d343573afab7f485} 
+builder.\+Services. Add\+Scoped$<$ IDashboard\+Service, Dashboard\+Service $>$ (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_program_8cs_a46990f15e8130090db12bed5b29045a6}\index{Program.cs@{Program.cs}!AddScoped$<$ IIssueService, IssueService $>$@{AddScoped$<$ IIssueService, IssueService $>$}}
+\index{AddScoped$<$ IIssueService, IssueService $>$@{AddScoped$<$ IIssueService, IssueService $>$}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{AddScoped$<$ IIssueService, IssueService $>$()}{AddScoped< IIssueService, IssueService >()}}
+{\footnotesize\ttfamily \label{_program_8cs_a46990f15e8130090db12bed5b29045a6} 
+builder.\+Services. Add\+Scoped$<$ IIssue\+Service, Issue\+Service $>$ (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_program_8cs_a8df924a3a698e5b5445021b1abc48982}\index{Program.cs@{Program.cs}!AddScoped$<$ ISettingService, SettingService $>$@{AddScoped$<$ ISettingService, SettingService $>$}}
+\index{AddScoped$<$ ISettingService, SettingService $>$@{AddScoped$<$ ISettingService, SettingService $>$}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{AddScoped$<$ ISettingService, SettingService $>$()}{AddScoped< ISettingService, SettingService >()}}
+{\footnotesize\ttfamily \label{_program_8cs_a8df924a3a698e5b5445021b1abc48982} 
+builder.\+Services. Add\+Scoped$<$ ISetting\+Service, Setting\+Service $>$ (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_program_8cs_afe1a29a5ec8f2a434f1f355de71764d5}\index{Program.cs@{Program.cs}!AddScoped$<$ IUserService, UserService $>$@{AddScoped$<$ IUserService, UserService $>$}}
+\index{AddScoped$<$ IUserService, UserService $>$@{AddScoped$<$ IUserService, UserService $>$}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{AddScoped$<$ IUserService, UserService $>$()}{AddScoped< IUserService, UserService >()}}
+{\footnotesize\ttfamily \label{_program_8cs_afe1a29a5ec8f2a434f1f355de71764d5} 
+builder.\+Services. Add\+Scoped$<$ IUser\+Service, User\+Service $>$ (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_program_8cs_a520810daed9416bc00a6e54dcc71f334}\index{Program.cs@{Program.cs}!AddSwaggerGen@{AddSwaggerGen}}
+\index{AddSwaggerGen@{AddSwaggerGen}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{AddSwaggerGen()}{AddSwaggerGen()}}
+{\footnotesize\ttfamily \label{_program_8cs_a520810daed9416bc00a6e54dcc71f334} 
+builder.\+Services. Add\+Swagger\+Gen (\begin{DoxyParamCaption}\item[{c}]{}{, }\item[{\{ c.\+Swagger\+Doc("{}v1"{}, new Open\+Api\+Info \{ Title="{}🏙️ Smart City Issue Management API"{}, Version="{}v1"{}, Description="{}Comprehensive REST API for urban problem reporting, analytics, and citizen engagement."{}, Contact=new Open\+Api\+Contact \{ Name="{}Smart City IT Support"{}, Email="{}support@smartcity.\+gov"{} \} \});c.\+Add\+Security\+Definition("{}Bearer"{}, new Open\+Api\+Security\+Scheme \{ Name="{}Authorization"{}, Type=Security\+Scheme\+Type.\+Api\+Key, Scheme="{}Bearer"{}, Bearer\+Format="{}JWT"{}, In=Parameter\+Location.\+Header, Description="{}Enter JWT token as:\+ Bearer \{your-\/token\}"{} \});c.\+Add\+Security\+Requirement(new Open\+Api\+Security\+Requirement \{ \{ new Open\+Api\+Security\+Scheme \{ Reference=new Open\+Api\+Reference \{ Type=Reference\+Type.\+Security\+Scheme, Id="{}Bearer"{} \} \}, Array.\+Empty$<$ string $>$() \} \});var xml\+File=\$"{}\{System.\+Reflection.\+Assembly.\+Get\+Executing\+Assembly().Get\+Name().Name\}.xml"{};var xml\+Path=Path.\+Combine(App\+Context.\+Base\+Directory, xml\+File);if(File.\+Exists(xml\+Path)) c.\+Include\+Xml\+Comments(xml\+Path);\}}]{}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em -\/} & Configures Swagger to support the JWT Bearer Authorization header. Includes XML documentation comments in the Swagger UI. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{_program_8cs_ad344ffecffb76cff1970311e7337bdde}\index{Program.cs@{Program.cs}!LogInformation@{LogInformation}}
+\index{LogInformation@{LogInformation}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{LogInformation()}{LogInformation()}}
+{\footnotesize\ttfamily \label{_program_8cs_ad344ffecffb76cff1970311e7337bdde} 
+app.\+Logger. Log\+Information (\begin{DoxyParamCaption}\item[{"{}🚀 Smart City API is running and ready to handle urban reports."{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_program_8cs_a9e2ee3170aa6279b68eefd1651f7d96c}\index{Program.cs@{Program.cs}!MapControllers@{MapControllers}}
+\index{MapControllers@{MapControllers}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{MapControllers()}{MapControllers()}}
+{\footnotesize\ttfamily \label{_program_8cs_a9e2ee3170aa6279b68eefd1651f7d96c} 
+app. Map\+Controllers (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_program_8cs_aaa3dbf02e269c3ef7e8546d290c6b3dd}\index{Program.cs@{Program.cs}!Run@{Run}}
+\index{Run@{Run}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{Run()}{Run()}}
+{\footnotesize\ttfamily \label{_program_8cs_aaa3dbf02e269c3ef7e8546d290c6b3dd} 
+app. Run (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_program_8cs_af6f72d752b2e73aa0292f74bd13237ab}\index{Program.cs@{Program.cs}!UseAuthorization@{UseAuthorization}}
+\index{UseAuthorization@{UseAuthorization}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{UseAuthorization()}{UseAuthorization()}}
+{\footnotesize\ttfamily \label{_program_8cs_af6f72d752b2e73aa0292f74bd13237ab} 
+app. Use\+Authorization (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+\label{_program_8cs_doc-var-members}
+\Hypertarget{_program_8cs_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{_program_8cs_a5fb76f732565cf6cbcc6303ba7e0b525}\index{Program.cs@{Program.cs}!allowedOrigins@{allowedOrigins}}
+\index{allowedOrigins@{allowedOrigins}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{allowedOrigins}{allowedOrigins}}
+{\footnotesize\ttfamily \label{_program_8cs_a5fb76f732565cf6cbcc6303ba7e0b525} 
+var allowed\+Origins}
+
+{\bfseries Initial value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ builder.Configuration}
+\DoxyCodeLine{.GetSection(\textcolor{stringliteral}{"{}Cors:AllowedOrigins"{}})}
+\DoxyCodeLine{.Get<\textcolor{keywordtype}{string}[]>()\ ??\ Array.Empty<\textcolor{keywordtype}{string}>()}
+
+\end{DoxyCode}
+\Hypertarget{_program_8cs_a7b225fcb720e4d5ed2bbf60e28a25e6d}\index{Program.cs@{Program.cs}!app@{app}}
+\index{app@{app}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{app}{app}}
+{\footnotesize\ttfamily \label{_program_8cs_a7b225fcb720e4d5ed2bbf60e28a25e6d} 
+var app = builder.\+Build()}
+
+\Hypertarget{_program_8cs_a2f78352277081c620fd4cf92a5ce15e5}\index{Program.cs@{Program.cs}!builder@{builder}}
+\index{builder@{builder}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{builder}{builder}}
+{\footnotesize\ttfamily \label{_program_8cs_a2f78352277081c620fd4cf92a5ce15e5} 
+var builder = Web\+Application.\+Create\+Builder(args)}
+
+\Hypertarget{_program_8cs_afb3d9d112320f420a16d7431a20484be}\index{Program.cs@{Program.cs}!Events@{Events}}
+\index{Events@{Events}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{Events}{Events}}
+{\footnotesize\ttfamily \label{_program_8cs_afb3d9d112320f420a16d7431a20484be} 
+options. Events}
+
+{\bfseries Initial value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ \textcolor{keyword}{new}\ JwtBearerEvents}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ OnChallenge\ =\ context\ =>}
+\DoxyCodeLine{\ \ \ \ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ context.HandleResponse();}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ context.Response.StatusCode\ \ =\ 401;}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ context.Response.ContentType\ =\ \textcolor{stringliteral}{"{}application/json"{}};}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ context.Response.WriteAsync(}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}}\textcolor{stringliteral}{"{}\{"{}}message\textcolor{stringliteral}{"{}:"{}}Unauthorized.\ Please\ provide\ a\ valid\ Bearer\ token.\textcolor{stringliteral}{"{}\}"{}}\textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{\ \ \ \ \}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+Provides a custom response for unauthorized requests (401). \Hypertarget{_program_8cs_a095be8e182e55b0fa674f870c57963f2}\index{Program.cs@{Program.cs}!jwtAudience@{jwtAudience}}
+\index{jwtAudience@{jwtAudience}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{jwtAudience}{jwtAudience}}
+{\footnotesize\ttfamily \label{_program_8cs_a095be8e182e55b0fa674f870c57963f2} 
+var jwt\+Audience = builder.\+Configuration\+["{}Jwt:\+\+Audience"{}]\+!}
+
+\Hypertarget{_program_8cs_aaab4fe0216631d737fde3af4dfd93141}\index{Program.cs@{Program.cs}!jwtIssuer@{jwtIssuer}}
+\index{jwtIssuer@{jwtIssuer}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{jwtIssuer}{jwtIssuer}}
+{\footnotesize\ttfamily \label{_program_8cs_aaab4fe0216631d737fde3af4dfd93141} 
+var jwt\+Issuer = builder.\+Configuration\+["{}Jwt:\+\+Issuer"{}]\+!}
+
+\Hypertarget{_program_8cs_a842e350dbe960f667f64c579ff7d2fc1}\index{Program.cs@{Program.cs}!jwtKey@{jwtKey}}
+\index{jwtKey@{jwtKey}!Program.cs@{Program.cs}}
+\doxysubsubsection{\texorpdfstring{jwtKey}{jwtKey}}
+{\footnotesize\ttfamily \label{_program_8cs_a842e350dbe960f667f64c579ff7d2fc1} 
+var jwt\+Key = builder.\+Configuration\+["{}Jwt:\+\+Key"{}]\+!}
+

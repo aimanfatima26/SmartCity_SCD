@@ -1,0 +1,25 @@
+\doxysection{Smart\+City.\+API.\+Services Namespace Reference}
+\hypertarget{namespace_smart_city_1_1_a_p_i_1_1_services}{}\label{namespace_smart_city_1_1_a_p_i_1_1_services}\index{SmartCity.API.Services@{SmartCity.API.Services}}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_auth_service}{Auth\+Service}}
+\begin{DoxyCompactList}\small\item\em Handles core security logic, including user credential verification, password hashing, and secure JWT token generation. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_dashboard_service}{Dashboard\+Service}}
+\begin{DoxyCompactList}\small\item\em Provides business logic for computing real-\/time analytics and Key Performance Indicators (KPIs). It aggregates data from the Issues table to build a comprehensive dashboard state. \end{DoxyCompactList}\item 
+interface \doxymbox{\hyperlink{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_auth_service}{IAuth\+Service}}
+\begin{DoxyCompactList}\small\item\em Defines the contract for authentication and user registration services. \end{DoxyCompactList}\item 
+interface \doxymbox{\hyperlink{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_dashboard_service}{IDashboard\+Service}}
+\begin{DoxyCompactList}\small\item\em Defines the contract for providing analytical dashboard data. \end{DoxyCompactList}\item 
+interface \doxymbox{\hyperlink{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_issue_service}{IIssue\+Service}}
+\begin{DoxyCompactList}\small\item\em Defines the contract for managing urban issues and reports. \end{DoxyCompactList}\item 
+interface \doxymbox{\hyperlink{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_setting_service}{ISetting\+Service}}
+\begin{DoxyCompactList}\small\item\em Defines the contract for managing global application settings and configuration. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service}{Issue\+Service}}
+\begin{DoxyCompactList}\small\item\em Implements the business logic for urban issue management. This includes filtering, reporting new issues, and triggering notifications when issue statuses change. \end{DoxyCompactList}\item 
+interface \doxymbox{\hyperlink{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_user_service}{IUser\+Service}}
+\begin{DoxyCompactList}\small\item\em Defines the contract for administrative user management services. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_setting_service}{Setting\+Service}}
+\begin{DoxyCompactList}\small\item\em Implements the logic for managing system-\/wide configuration parameters. These settings control application behavior like priority thresholds and email alerts. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_user_service}{User\+Service}}
+\begin{DoxyCompactList}\small\item\em Implements administrative logic for managing user accounts. This service handles the creation, retrieval, and updating of all system users. \end{DoxyCompactList}\end{DoxyCompactItemize}

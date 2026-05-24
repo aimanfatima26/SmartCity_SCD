@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report New Issue — SmartCity IMS</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="../css/sidebar.css?v=3" />
+  <link rel="stylesheet" href="../css/style.css?v=4" />
+  <style>
+    .report-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .step-indicator {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 40px;
+      position: relative;
+    }
+    .step-indicator::before {
+      content: '';
+      position: absolute;
+      top: 15px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--border);
+      z-index: 0;
+    }
+    .step {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      z-index: 1;
+      transition: all 0.3s ease;
+    }
+    .step.active {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 0 0 4px rgba(37,99,235,0.15);
+    }
+    .form-section {
+      display: none;
+      animation: fadeIn 0.4s ease forwards;
+    }
+    .form-section.active { display: block; }
+    
+    .success-card {
+      text-align: center;
+      padding: 40px;
+      display: none;
+      animation: cardEntrance 0.5s ease forwards;
+    }
+    .success-icon {
+      font-size: 4rem;
+      color: var(--success);
+      margin-bottom: 20px;
+      display: block;
+    }
+    .priority-btn[data-priority="High"].active {
+      background: linear-gradient(135deg, #ef4444, #b91c1c) !important;
+      color: #fff !important;
+      border-color: transparent !important;
+      box-shadow: 0 4px 12px rgba(239,68,68,0.4) !important;
+    }
+    .priority-btn[data-priority="Medium"].active {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9) !important;
+      color: #fff !important;
+      border-color: transparent !important;
+      box-shadow: 0 4px 12px rgba(139,92,246,0.4) !important;
+    }
+    .priority-btn[data-priority="Low"].active {
+      background: linear-gradient(135deg, #10b981, #059669) !important;
+      color: #fff !important;
+      border-color: transparent !important;
+      box-shadow: 0 4px 12px rgba(16,185,129,0.4) !important;
+    }
+    .priority-btn.active span {
+      filter: drop-shadow(0 0 2px rgba(255,255,255,0.5));
+    }
+  </style>
+</head>
+<body class="is-loading">
+
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="bi bi-building-gear"></i></div>
+    <div class="brand-text">
+      <span class="brand-name">SmartCity IMS</span>
+      <span class="brand-sub">User Portal</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main</div>
+    <a class="nav-item" href="index.html" data-page="index.html" data-tooltip="Dashboard"><div class="nav-icon"><i class="bi bi-person-circle"></i></div><span class="nav-label">Profile / Home</span></a>
+    <a class="nav-item" href="issues.html" data-page="issues.html" data-tooltip="My Issues"><div class="nav-icon"><i class="bi bi-exclamation-square"></i></div><span class="nav-label">My Issues</span></a>
+    <a class="nav-item active" href="report-issue.html" data-page="report-issue.html" data-tooltip="Report Issue"><div class="nav-icon"><i class="bi bi-megaphone"></i></div><span class="nav-label">Report Issue</span></a>
+    <a class="nav-item" href="analytics.html" data-page="analytics.html" data-tooltip="My Stats"><div class="nav-icon"><i class="bi bi-graph-up-arrow"></i></div><span class="nav-label">My Stats</span></a>
+    <div class="nav-section-label">System</div>
+    <a class="nav-item" href="settings.html" data-page="settings.html" data-tooltip="Settings"><div class="nav-icon"><i class="bi bi-gear-fill"></i></div><span class="nav-label">Settings</span></a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="avatar-initials" style="width:40px;height:40px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-right:12px">U</div>
+    <div class="admin-info">
+      <div class="admin-name profile-name">User Name</div>
+      <div class="admin-role profile-role">Resident Citizen</div>
+    </div>
+  </div>
+</aside>
+
+<!-- Navbar -->
+<header class="top-navbar" id="top-navbar">
+  <button class="navbar-toggle" id="sidebar-toggle"><i class="bi bi-list"></i></button>
+  <div class="navbar-spacer"></div>
+  <div class="navbar-actions">
+    <button class="nav-action-btn" id="theme-toggle" onclick="SCU.toggleTheme()"><i class="bi bi-moon-fill"></i></button>
+    <div class="navbar-profile">
+      <div class="avatar-initials" style="width:32px;height:32px;border-radius:50%;background:var(--primary-light);color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8rem">U</div>
+      <span class="profile-name" id="nav-profile-name">User</span>
+    </div>
+    <button class="sc-btn sc-btn-sm sc-btn-danger" style="padding:6px 12px" title="Logout" onclick="Auth.logout()"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</header>
+
+<!-- Main -->
+<main class="main-content" id="main-content">
+  <div class="page-container report-container">
+    <div class="page-header text-center">
+      <h1><i class="bi bi-megaphone-fill text-primary"></i> Report a New Issue</h1>
+      <p>Help us improve your neighborhood by reporting infrastructure or safety concerns</p>
+    </div>
+
+    <!-- Step Indicator -->
+    <div class="step-indicator">
+      <div class="step active" data-step="1">1</div>
+      <div class="step" data-step="2">2</div>
+      <div class="step" data-step="3">3</div>
+    </div>
+
+    <div class="sc-card" id="form-card">
+      <div class="card-body-pad">
+        <form id="dedicated-report-form" onsubmit="return false">
+          
+          <!-- Section 1: Basic Info -->
+          <div class="form-section active" data-section="1">
+            <h5 class="fw-700 mb-3">What happened?</h5>
+            <div class="form-group">
+              <label>What type of issue are you reporting? *</label>
+              <select id="rep-type" class="sc-input sc-select w-100" required>
+                <option value="" disabled selected>Select an issue type...</option>
+                <option value="Pothole / Road Damage">Pothole / Road Damage</option>
+                <option value="Broken Street Light">Broken Street Light</option>
+                <option value="Water Leak / Burst Pipe">Water Leak / Burst Pipe</option>
+                <option value="Illegal Dumping">Illegal Dumping</option>
+                <option value="Graffiti / Vandalism">Graffiti / Vandalism</option>
+                <option value="Overgrown Vegetation">Overgrown Vegetation</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Priority Level</label>
+              <div class="d-flex gap-12 mt-8" id="priority-group" style="align-items: center; justify-content: space-around; padding: 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface);">
+                <label style="cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 600;">
+                  <input type="radio" name="priority" value="Low" style="transform: scale(1.2);"> 
+                  <span>🧊 LOW</span>
+                </label>
+                <label style="cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 600;">
+                  <input type="radio" name="priority" value="Medium" checked style="transform: scale(1.2);"> 
+                  <span>🔮 MEDIUM</span>
+                </label>
+                <label style="cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 600;">
+                  <input type="radio" name="priority" value="High" style="transform: scale(1.2);"> 
+                  <span>🔥 HIGH</span>
+                </label>
+              </div>
+            </div>
+            <div class="d-flex justify-content-end mt-24">
+              <button type="button" class="sc-btn sc-btn-primary" onclick="nextSection(2)">Next Step <i class="bi bi-arrow-right"></i></button>
+            </div>
+          </div>
+
+          <!-- Section 2: Location & Details -->
+          <div class="form-section" data-section="2">
+            <h5 class="fw-700 mb-3">Where is it located?</h5>
+            <div class="form-group">
+              <label>Neighborhood / Area *</label>
+              <input type="text" id="rep-area" class="sc-input w-100" placeholder="e.g. Westside District" required />
+            </div>
+            <div class="form-group">
+              <label>Detailed Description *</label>
+              <textarea id="rep-desc" class="sc-input w-100" rows="5" placeholder="Please provide as much detail as possible to help our team..." required></textarea>
+            </div>
+            <div class="d-flex justify-content-between mt-24">
+              <button type="button" class="sc-btn sc-btn-ghost" onclick="nextSection(1)"><i class="bi bi-arrow-left"></i> Back</button>
+              <button type="button" class="sc-btn sc-btn-primary" onclick="nextSection(3)">Review & Submit</button>
+            </div>
+          </div>
+
+          <!-- Section 3: Review -->
+          <div class="form-section" data-section="3">
+            <h5 class="fw-700 mb-3">Review your report</h5>
+            <div class="sc-card bg-light p-16 mb-24" style="background: var(--bg-body); border: 1px dashed var(--border);">
+              <div class="mb-8"><strong>Type:</strong> <span id="rev-type">—</span></div>
+              <div class="mb-8"><strong>Area:</strong> <span id="rev-area">—</span></div>
+              <div class="mb-8"><strong>Priority:</strong> <span id="rev-priority">—</span></div>
+              <div class="mb-0"><strong>Description:</strong> <p id="rev-desc" class="text-muted small mt-4">—</p></div>
+            </div>
+            <div class="d-flex justify-content-between mt-24">
+              <button type="button" class="sc-btn sc-btn-ghost" onclick="nextSection(2)"><i class="bi bi-arrow-left"></i> Edit Details</button>
+              <button type="button" class="sc-btn sc-btn-primary" id="submit-btn" onclick="submitReport()">
+                <i class="bi bi-check-circle-fill"></i> Submit Official Report
+              </button>
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+    <!-- Success State -->
+    <div class="sc-card success-card" id="success-card">
+      <i class="bi bi-check-circle-fill success-icon"></i>
+      <h2 class="fw-800">Report Submitted!</h2>
+      <p class="text-muted mb-32">Thank you for contributing to a better city. Your report has been logged and assigned to the relevant department.</p>
+      <div class="d-flex gap-12 justify-content-center">
+        <button class="sc-btn sc-btn-primary" onclick="window.location='issues.html'">View My Issues</button>
+        <button class="sc-btn sc-btn-ghost" onclick="location.reload()">Report Another</button>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script src="../js/auth.js?v=7"></script>
+<script src="../js/user_app.js?v=7"></script>
+<script src="../js/user_report.js?v=7"></script>
+</body>
+</html>

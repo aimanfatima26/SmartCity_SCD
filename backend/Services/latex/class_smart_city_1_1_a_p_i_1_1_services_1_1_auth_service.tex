@@ -1,0 +1,103 @@
+\doxysection{Smart\+City.\+API.\+Services.\+Auth\+Service Class Reference}
+\hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_auth_service}{}\label{class_smart_city_1_1_a_p_i_1_1_services_1_1_auth_service}\index{SmartCity.API.Services.AuthService@{SmartCity.API.Services.AuthService}}
+
+
+Handles core security logic, including user credential verification, password hashing, and secure JWT token generation.  
+
+
+Inheritance diagram for Smart\+City.\+API.\+Services.\+Auth\+Service:\+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_smart_city_1_1_a_p_i_1_1_services_1_1_auth_service}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_auth_service_aef44ac6427a8270cc47f1ad6e59acf1d}{Auth\+Service}} (Application\+Db\+Context db, IMapper mapper, IConfiguration config)
+\begin{DoxyCompactList}\small\item\em Initializes a new instance of the Auth\+Service class. \end{DoxyCompactList}\item 
+async Task$<$ Token\+Response?$>$ \doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_auth_service_a9f728a69780382d19f6bcd1e385aeff0}{Login\+Async}} (Login\+Request request)
+\begin{DoxyCompactList}\small\item\em Authenticates a user based on email and password. \end{DoxyCompactList}\item 
+async Task$<$ User\+Dto?$>$ \doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_auth_service_a149784fb4a47d6cf908cefda4ae7b54a}{Signup\+Async}} (Signup\+Request request)
+\begin{DoxyCompactList}\small\item\em Creates a new citizen user account after verifying email uniqueness. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Handles core security logic, including user credential verification, password hashing, and secure JWT token generation. 
+
+\label{class_smart_city_1_1_a_p_i_1_1_services_1_1_auth_service_doc-constructors}
+\Hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_auth_service_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_auth_service_aef44ac6427a8270cc47f1ad6e59acf1d}\index{SmartCity.API.Services.AuthService@{SmartCity.API.Services.AuthService}!AuthService@{AuthService}}
+\index{AuthService@{AuthService}!SmartCity.API.Services.AuthService@{SmartCity.API.Services.AuthService}}
+\doxysubsubsection{\texorpdfstring{AuthService()}{AuthService()}}
+{\footnotesize\ttfamily \label{class_smart_city_1_1_a_p_i_1_1_services_1_1_auth_service_aef44ac6427a8270cc47f1ad6e59acf1d} 
+Smart\+City.\+API.\+Services.\+Auth\+Service.\+Auth\+Service (\begin{DoxyParamCaption}\item[{Application\+Db\+Context}]{db}{, }\item[{IMapper}]{mapper}{, }\item[{IConfiguration}]{config}{}\end{DoxyParamCaption})}
+
+
+
+Initializes a new instance of the Auth\+Service class. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em db} & Database context for user lookups.\\
+\hline
+{\em mapper} & Object mapper for DTO conversions.\\
+\hline
+{\em config} & Application configuration for JWT settings.\\
+\hline
+\end{DoxyParams}
+
+
+\label{class_smart_city_1_1_a_p_i_1_1_services_1_1_auth_service_doc-func-members}
+\Hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_auth_service_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_auth_service_a9f728a69780382d19f6bcd1e385aeff0}\index{SmartCity.API.Services.AuthService@{SmartCity.API.Services.AuthService}!LoginAsync@{LoginAsync}}
+\index{LoginAsync@{LoginAsync}!SmartCity.API.Services.AuthService@{SmartCity.API.Services.AuthService}}
+\doxysubsubsection{\texorpdfstring{LoginAsync()}{LoginAsync()}}
+{\footnotesize\ttfamily \label{class_smart_city_1_1_a_p_i_1_1_services_1_1_auth_service_a9f728a69780382d19f6bcd1e385aeff0} 
+async Task$<$ Token\+Response?$>$ Smart\+City.\+API.\+Services.\+Auth\+Service.\+Login\+Async (\begin{DoxyParamCaption}\item[{Login\+Request}]{request}{}\end{DoxyParamCaption})}
+
+
+
+Authenticates a user based on email and password. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em request} & The login request payload.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A signed JWT token response if valid; otherwise, null.
+\end{DoxyReturn}
+
+
+Implements \doxymbox{\hyperlink{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_auth_service_a3808f3389d3df02a363baee6bb9fed72}{Smart\+City.\+API.\+Services.\+IAuth\+Service}}.
+
+\Hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_auth_service_a149784fb4a47d6cf908cefda4ae7b54a}\index{SmartCity.API.Services.AuthService@{SmartCity.API.Services.AuthService}!SignupAsync@{SignupAsync}}
+\index{SignupAsync@{SignupAsync}!SmartCity.API.Services.AuthService@{SmartCity.API.Services.AuthService}}
+\doxysubsubsection{\texorpdfstring{SignupAsync()}{SignupAsync()}}
+{\footnotesize\ttfamily \label{class_smart_city_1_1_a_p_i_1_1_services_1_1_auth_service_a149784fb4a47d6cf908cefda4ae7b54a} 
+async Task$<$ User\+Dto?$>$ Smart\+City.\+API.\+Services.\+Auth\+Service.\+Signup\+Async (\begin{DoxyParamCaption}\item[{Signup\+Request}]{request}{}\end{DoxyParamCaption})}
+
+
+
+Creates a new citizen user account after verifying email uniqueness. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em request} & The signup details.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A User\+Dto of the created user; null if email already exists.
+\end{DoxyReturn}
+
+
+Implements \doxymbox{\hyperlink{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_auth_service_a40323bb96a8f2da8e0a67f5365a04ab0}{Smart\+City.\+API.\+Services.\+IAuth\+Service}}.
+
+
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{_auth_service_8cs}{Auth\+Service.\+cs}}\end{DoxyCompactItemize}

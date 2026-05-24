@@ -1,0 +1,70 @@
+\doxysection{Smart\+City.\+API.\+Services.\+Dashboard\+Service Class Reference}
+\hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_dashboard_service}{}\label{class_smart_city_1_1_a_p_i_1_1_services_1_1_dashboard_service}\index{SmartCity.API.Services.DashboardService@{SmartCity.API.Services.DashboardService}}
+
+
+Provides business logic for computing real-\/time analytics and Key Performance Indicators (KPIs). It aggregates data from the Issues table to build a comprehensive dashboard state.  
+
+
+Inheritance diagram for Smart\+City.\+API.\+Services.\+Dashboard\+Service:\+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_smart_city_1_1_a_p_i_1_1_services_1_1_dashboard_service}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_dashboard_service_a82a77381e3f77c4fc0caa1210b7fe079}{Dashboard\+Service}} (Application\+Db\+Context db)
+\begin{DoxyCompactList}\small\item\em Initializes a new instance of the Dashboard\+Service class. \end{DoxyCompactList}\item 
+async Task$<$ Dashboard\+Dto $>$ \doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_dashboard_service_ab32db39bd41ca301eaa92a8a87c6fbb7}{Get\+Dashboard\+Data\+Async}} ()
+\begin{DoxyCompactList}\small\item\em Aggregates all issue records into a single dashboard view model. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Provides business logic for computing real-\/time analytics and Key Performance Indicators (KPIs). It aggregates data from the Issues table to build a comprehensive dashboard state. 
+
+\label{class_smart_city_1_1_a_p_i_1_1_services_1_1_dashboard_service_doc-constructors}
+\Hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_dashboard_service_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_dashboard_service_a82a77381e3f77c4fc0caa1210b7fe079}\index{SmartCity.API.Services.DashboardService@{SmartCity.API.Services.DashboardService}!DashboardService@{DashboardService}}
+\index{DashboardService@{DashboardService}!SmartCity.API.Services.DashboardService@{SmartCity.API.Services.DashboardService}}
+\doxysubsubsection{\texorpdfstring{DashboardService()}{DashboardService()}}
+{\footnotesize\ttfamily \label{class_smart_city_1_1_a_p_i_1_1_services_1_1_dashboard_service_a82a77381e3f77c4fc0caa1210b7fe079} 
+Smart\+City.\+API.\+Services.\+Dashboard\+Service.\+Dashboard\+Service (\begin{DoxyParamCaption}\item[{Application\+Db\+Context}]{db}{}\end{DoxyParamCaption})}
+
+
+
+Initializes a new instance of the Dashboard\+Service class. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em db} & The database context used to fetch raw issue data.\\
+\hline
+\end{DoxyParams}
+
+
+\label{class_smart_city_1_1_a_p_i_1_1_services_1_1_dashboard_service_doc-func-members}
+\Hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_dashboard_service_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_dashboard_service_ab32db39bd41ca301eaa92a8a87c6fbb7}\index{SmartCity.API.Services.DashboardService@{SmartCity.API.Services.DashboardService}!GetDashboardDataAsync@{GetDashboardDataAsync}}
+\index{GetDashboardDataAsync@{GetDashboardDataAsync}!SmartCity.API.Services.DashboardService@{SmartCity.API.Services.DashboardService}}
+\doxysubsubsection{\texorpdfstring{GetDashboardDataAsync()}{GetDashboardDataAsync()}}
+{\footnotesize\ttfamily \label{class_smart_city_1_1_a_p_i_1_1_services_1_1_dashboard_service_ab32db39bd41ca301eaa92a8a87c6fbb7} 
+async Task$<$ Dashboard\+Dto $>$ Smart\+City.\+API.\+Services.\+Dashboard\+Service.\+Get\+Dashboard\+Data\+Async (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Aggregates all issue records into a single dashboard view model. 
+
+\begin{DoxyReturn}{Returns}
+A populated Dashboard\+Dto.
+\end{DoxyReturn}
+
+
+Implements \doxymbox{\hyperlink{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_dashboard_service_a66029116d1ee1fa1a2594dbb024c9fef}{Smart\+City.\+API.\+Services.\+IDashboard\+Service}}.
+
+
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{_dashboard_service_8cs}{Dashboard\+Service.\+cs}}\end{DoxyCompactItemize}

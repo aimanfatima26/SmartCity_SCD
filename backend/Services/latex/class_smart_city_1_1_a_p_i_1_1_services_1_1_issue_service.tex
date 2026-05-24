@@ -1,0 +1,205 @@
+\doxysection{Smart\+City.\+API.\+Services.\+Issue\+Service Class Reference}
+\hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service}{}\label{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service}\index{SmartCity.API.Services.IssueService@{SmartCity.API.Services.IssueService}}
+
+
+Implements the business logic for urban issue management. This includes filtering, reporting new issues, and triggering notifications when issue statuses change.  
+
+
+Inheritance diagram for Smart\+City.\+API.\+Services.\+Issue\+Service:\+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service_ac1417e308c25a6340c35f633762229b4}{Issue\+Service}} (Application\+Db\+Context db, IMapper mapper)
+\begin{DoxyCompactList}\small\item\em Initializes a new instance of the Issue\+Service class. \end{DoxyCompactList}\item 
+async Task$<$ IEnumerable$<$ Issue\+Dto $>$ $>$ \doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service_a320a69fc85db7425d07f10774c430b55}{Get\+All\+Issues\+Async}} (string? status, string? priority, string? area, string? search)
+\begin{DoxyCompactList}\small\item\em Fetches issues from the database with dynamic filtering based on status, priority, and location. \end{DoxyCompactList}\item 
+async Task$<$ Issue\+Dto?$>$ \doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service_a76a567e2a201a66e0d671482b0a4e5e2}{Get\+Issue\+By\+Id\+Async}} (Guid id)
+\begin{DoxyCompactList}\small\item\em Finds a single issue by its unique GUID. \end{DoxyCompactList}\item 
+async Task$<$ Issue\+Dto $>$ \doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service_a52c1019ce6445d7de9fef9adaa59de4d}{Create\+Issue\+Async}} (Create\+Issue\+Request request)
+\begin{DoxyCompactList}\small\item\em Creates a new issue report and notifies all system administrators. \end{DoxyCompactList}\item 
+async Task$<$ Issue\+Dto?$>$ \doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service_a4bcd541183368b62739d2e10f194f891}{Update\+Issue\+Async}} (Guid id, Update\+Issue\+Request request)
+\begin{DoxyCompactList}\small\item\em Updates an issue\textquotesingle{}s details and notifies the reporter if the status changes. \end{DoxyCompactList}\item 
+async Task$<$ bool $>$ \doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service_a047d5974f660e0e74e3367b64a5a7ce3}{Delete\+Issue\+Async}} (Guid id)
+\begin{DoxyCompactList}\small\item\em Permanently deletes an issue from the system. \end{DoxyCompactList}\item 
+async Task$<$ IEnumerable$<$ Issue\+Dto $>$ $>$ \doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service_a41003a4829c11c252572f2bf12f8bb84}{Get\+Issues\+By\+User\+Id\+Async}} (Guid user\+Id)
+\begin{DoxyCompactList}\small\item\em Fetches all issues reported by a specific citizen user. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implements the business logic for urban issue management. This includes filtering, reporting new issues, and triggering notifications when issue statuses change. 
+
+\label{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service_doc-constructors}
+\Hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service_ac1417e308c25a6340c35f633762229b4}\index{SmartCity.API.Services.IssueService@{SmartCity.API.Services.IssueService}!IssueService@{IssueService}}
+\index{IssueService@{IssueService}!SmartCity.API.Services.IssueService@{SmartCity.API.Services.IssueService}}
+\doxysubsubsection{\texorpdfstring{IssueService()}{IssueService()}}
+{\footnotesize\ttfamily \label{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service_ac1417e308c25a6340c35f633762229b4} 
+Smart\+City.\+API.\+Services.\+Issue\+Service.\+Issue\+Service (\begin{DoxyParamCaption}\item[{Application\+Db\+Context}]{db}{, }\item[{IMapper}]{mapper}{}\end{DoxyParamCaption})}
+
+
+
+Initializes a new instance of the Issue\+Service class. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em db} & The database context for data persistence.\\
+\hline
+{\em mapper} & The mapper for DTO/\+\+Entity transformations.\\
+\hline
+\end{DoxyParams}
+
+
+\label{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service_doc-func-members}
+\Hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service_a52c1019ce6445d7de9fef9adaa59de4d}\index{SmartCity.API.Services.IssueService@{SmartCity.API.Services.IssueService}!CreateIssueAsync@{CreateIssueAsync}}
+\index{CreateIssueAsync@{CreateIssueAsync}!SmartCity.API.Services.IssueService@{SmartCity.API.Services.IssueService}}
+\doxysubsubsection{\texorpdfstring{CreateIssueAsync()}{CreateIssueAsync()}}
+{\footnotesize\ttfamily \label{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service_a52c1019ce6445d7de9fef9adaa59de4d} 
+async Task$<$ Issue\+Dto $>$ Smart\+City.\+API.\+Services.\+Issue\+Service.\+Create\+Issue\+Async (\begin{DoxyParamCaption}\item[{Create\+Issue\+Request}]{request}{}\end{DoxyParamCaption})}
+
+
+
+Creates a new issue report and notifies all system administrators. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em request} & The issue data from the citizen.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The persisted issue data.
+\end{DoxyReturn}
+
+
+Implements \doxymbox{\hyperlink{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_issue_service_ae671d6c1ac0a2c27dcb0c2027871b477}{Smart\+City.\+API.\+Services.\+IIssue\+Service}}.
+
+\Hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service_a047d5974f660e0e74e3367b64a5a7ce3}\index{SmartCity.API.Services.IssueService@{SmartCity.API.Services.IssueService}!DeleteIssueAsync@{DeleteIssueAsync}}
+\index{DeleteIssueAsync@{DeleteIssueAsync}!SmartCity.API.Services.IssueService@{SmartCity.API.Services.IssueService}}
+\doxysubsubsection{\texorpdfstring{DeleteIssueAsync()}{DeleteIssueAsync()}}
+{\footnotesize\ttfamily \label{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service_a047d5974f660e0e74e3367b64a5a7ce3} 
+async Task$<$ bool $>$ Smart\+City.\+API.\+Services.\+Issue\+Service.\+Delete\+Issue\+Async (\begin{DoxyParamCaption}\item[{Guid}]{id}{}\end{DoxyParamCaption})}
+
+
+
+Permanently deletes an issue from the system. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & The ID of the issue to remove.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the issue was found and deleted.
+\end{DoxyReturn}
+
+
+Implements \doxymbox{\hyperlink{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_issue_service_a0721b5d83ffbf55aa10c09572f49250c}{Smart\+City.\+API.\+Services.\+IIssue\+Service}}.
+
+\Hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service_a320a69fc85db7425d07f10774c430b55}\index{SmartCity.API.Services.IssueService@{SmartCity.API.Services.IssueService}!GetAllIssuesAsync@{GetAllIssuesAsync}}
+\index{GetAllIssuesAsync@{GetAllIssuesAsync}!SmartCity.API.Services.IssueService@{SmartCity.API.Services.IssueService}}
+\doxysubsubsection{\texorpdfstring{GetAllIssuesAsync()}{GetAllIssuesAsync()}}
+{\footnotesize\ttfamily \label{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service_a320a69fc85db7425d07f10774c430b55} 
+async Task$<$ IEnumerable$<$ Issue\+Dto $>$ $>$ Smart\+City.\+API.\+Services.\+Issue\+Service.\+Get\+All\+Issues\+Async (\begin{DoxyParamCaption}\item[{string?}]{status}{, }\item[{string?}]{priority}{, }\item[{string?}]{area}{, }\item[{string?}]{search}{}\end{DoxyParamCaption})}
+
+
+
+Fetches issues from the database with dynamic filtering based on status, priority, and location. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em status} & Filter by \textquotesingle{}Pending\textquotesingle{}, \textquotesingle{}In Progress\textquotesingle{}, or \textquotesingle{}Resolved\textquotesingle{}.\\
+\hline
+{\em priority} & Filter by urgency level.\\
+\hline
+{\em area} & Keyword filter for geographic location.\\
+\hline
+{\em search} & Keyword search for title and description.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A list of filtered issues.
+\end{DoxyReturn}
+
+
+Implements \doxymbox{\hyperlink{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_issue_service_af1851e39f3c2772c654bf7a78312d9eb}{Smart\+City.\+API.\+Services.\+IIssue\+Service}}.
+
+\Hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service_a76a567e2a201a66e0d671482b0a4e5e2}\index{SmartCity.API.Services.IssueService@{SmartCity.API.Services.IssueService}!GetIssueByIdAsync@{GetIssueByIdAsync}}
+\index{GetIssueByIdAsync@{GetIssueByIdAsync}!SmartCity.API.Services.IssueService@{SmartCity.API.Services.IssueService}}
+\doxysubsubsection{\texorpdfstring{GetIssueByIdAsync()}{GetIssueByIdAsync()}}
+{\footnotesize\ttfamily \label{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service_a76a567e2a201a66e0d671482b0a4e5e2} 
+async Task$<$ Issue\+Dto?$>$ Smart\+City.\+API.\+Services.\+Issue\+Service.\+Get\+Issue\+By\+Id\+Async (\begin{DoxyParamCaption}\item[{Guid}]{id}{}\end{DoxyParamCaption})}
+
+
+
+Finds a single issue by its unique GUID. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & The issue ID.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The issue DTO or null.
+\end{DoxyReturn}
+
+
+Implements \doxymbox{\hyperlink{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_issue_service_a83572ec3fb1c775dca7b09dfb9f1909b}{Smart\+City.\+API.\+Services.\+IIssue\+Service}}.
+
+\Hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service_a41003a4829c11c252572f2bf12f8bb84}\index{SmartCity.API.Services.IssueService@{SmartCity.API.Services.IssueService}!GetIssuesByUserIdAsync@{GetIssuesByUserIdAsync}}
+\index{GetIssuesByUserIdAsync@{GetIssuesByUserIdAsync}!SmartCity.API.Services.IssueService@{SmartCity.API.Services.IssueService}}
+\doxysubsubsection{\texorpdfstring{GetIssuesByUserIdAsync()}{GetIssuesByUserIdAsync()}}
+{\footnotesize\ttfamily \label{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service_a41003a4829c11c252572f2bf12f8bb84} 
+async Task$<$ IEnumerable$<$ Issue\+Dto $>$ $>$ Smart\+City.\+API.\+Services.\+Issue\+Service.\+Get\+Issues\+By\+User\+Id\+Async (\begin{DoxyParamCaption}\item[{Guid}]{user\+Id}{}\end{DoxyParamCaption})}
+
+
+
+Fetches all issues reported by a specific citizen user. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em user\+Id} & The unique GUID of the user.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A list of personal issue reports.
+\end{DoxyReturn}
+
+
+Implements \doxymbox{\hyperlink{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_issue_service_a6a6f2c8ef5bef2c5121d1419dbac89c8}{Smart\+City.\+API.\+Services.\+IIssue\+Service}}.
+
+\Hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service_a4bcd541183368b62739d2e10f194f891}\index{SmartCity.API.Services.IssueService@{SmartCity.API.Services.IssueService}!UpdateIssueAsync@{UpdateIssueAsync}}
+\index{UpdateIssueAsync@{UpdateIssueAsync}!SmartCity.API.Services.IssueService@{SmartCity.API.Services.IssueService}}
+\doxysubsubsection{\texorpdfstring{UpdateIssueAsync()}{UpdateIssueAsync()}}
+{\footnotesize\ttfamily \label{class_smart_city_1_1_a_p_i_1_1_services_1_1_issue_service_a4bcd541183368b62739d2e10f194f891} 
+async Task$<$ Issue\+Dto?$>$ Smart\+City.\+API.\+Services.\+Issue\+Service.\+Update\+Issue\+Async (\begin{DoxyParamCaption}\item[{Guid}]{id}{, }\item[{Update\+Issue\+Request}]{request}{}\end{DoxyParamCaption})}
+
+
+
+Updates an issue\textquotesingle{}s details and notifies the reporter if the status changes. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & The ID of the issue to modify.\\
+\hline
+{\em request} & The updated fields.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The updated issue state.
+\end{DoxyReturn}
+
+
+Implements \doxymbox{\hyperlink{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_issue_service_aeaa417840703f8003a9aaeba1a15263b}{Smart\+City.\+API.\+Services.\+IIssue\+Service}}.
+
+
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{_issue_service_8cs}{Issue\+Service.\+cs}}\end{DoxyCompactItemize}

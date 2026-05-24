@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Users — SmartCity IMS</title>
+  <meta name="description" content="Smart City Issue Management System — User Management" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading">
+<script src="js/auth.js"></script>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="bi bi-building-gear"></i></div>
+    <div class="brand-text">
+      <span class="brand-name">SmartCity IMS</span>
+      <span class="brand-sub">Admin Panel v2.0</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main Menu</div>
+    <a class="nav-item" href="index.html"    data-page="index.html"    data-tooltip="Dashboard"><div class="nav-icon"><i class="bi bi-speedometer2"></i></div><span class="nav-label">Dashboard</span></a>
+    <a class="nav-item" href="issues.html"   data-page="issues.html"   data-tooltip="Issues">  <div class="nav-icon"><i class="bi bi-exclamation-triangle"></i></div><span class="nav-label">Issues</span><span class="nav-badge" id="sidebar-issues-badge" style="display:none"></span></a>
+    <a class="nav-item" href="users.html"    data-page="users.html"    data-tooltip="Users">   <div class="nav-icon"><i class="bi bi-people"></i></div><span class="nav-label">Users</span></a>
+    <div class="nav-section-label">Analytics</div>
+    <a class="nav-item" href="index.html#charts" data-tooltip="Analytics"><div class="nav-icon"><i class="bi bi-bar-chart-line"></i></div><span class="nav-label">Analytics</span></a>
+    <a class="nav-item" href="index.html#charts" data-tooltip="Reports"> <div class="nav-icon"><i class="bi bi-file-earmark-bar-graph"></i></div><span class="nav-label">Reports</span></a>
+    <div class="nav-section-label">System</div>
+    <a class="nav-item" href="settings.html" data-page="settings.html" data-tooltip="Settings"><div class="nav-icon"><i class="bi bi-gear"></i></div><span class="nav-label">Settings</span></a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="avatar-initials" style="width:40px;height:40px;border-radius:12px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-right:12px">A</div>
+    <div class="admin-info"><div class="admin-name profile-name">Admin Name</div><div class="admin-role profile-role">Super Admin</div></div>
+  </div>
+</aside>
+
+<!-- Navbar -->
+<header class="top-navbar" id="top-navbar">
+  <button class="navbar-toggle" id="sidebar-toggle"><i class="bi bi-list"></i></button>
+  <div class="navbar-search"><i class="bi bi-search"></i><input type="text" placeholder="Search users…" /></div>
+  <div class="navbar-spacer"></div>
+  <div class="navbar-actions">
+    <button class="nav-action-btn" id="theme-toggle" onclick="SC.toggleTheme()" title="Toggle Theme"><i class="bi bi-moon-fill"></i></button>
+    <button class="nav-action-btn" title="Notifications"><i class="bi bi-bell"></i><span class="notif-dot" style="display:none"></span></button>
+    <div class="navbar-profile">
+      <div class="avatar-initials" style="width:32px;height:32px;border-radius:8px;background:var(--primary-light);color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8rem">A</div>
+      <div><div class="profile-name" id="nav-profile-name">Admin</div><div class="profile-role" id="nav-profile-role">Portal Access</div></div>
+    </div>
+    <button class="sc-btn sc-btn-sm sc-btn-danger" style="padding:6px 12px" title="Logout" onclick="Auth.logout()"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</header>
+
+<!-- Main -->
+<main class="main-content" id="main-content">
+  <div class="page-container">
+
+    <div class="page-header" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <div>
+        <h1><i class="bi bi-people"></i> Users Management</h1>
+        <p>Manage admin and staff user accounts, roles, and permissions</p>
+      </div>
+      <button class="sc-btn sc-btn-primary" onclick="openAddUserModal()">
+        <i class="bi bi-person-plus-fill"></i> Add New User
+      </button>
+    </div>
+
+    <!-- Stat mini-cards -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:24px">
+      <div class="sc-card" style="padding:16px 20px;display:flex;align-items:center;gap:14px">
+        <div style="width:42px;height:42px;border-radius:10px;background:rgba(99,102,241,0.12);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#4338ca">
+          <i class="bi bi-shield-check"></i>
+        </div>
+        <div>
+          <div id="kpi-admins" style="font-size:1.4rem;font-weight:800;letter-spacing:-1px">2</div>
+          <div style="font-size:0.78rem;color:var(--text-muted);font-weight:500">Admins</div>
+        </div>
+      </div>
+      <div class="sc-card" style="padding:16px 20px;display:flex;align-items:center;gap:14px">
+        <div style="width:42px;height:42px;border-radius:10px;background:rgba(14,165,233,0.12);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#0369a1">
+          <i class="bi bi-person-badge"></i>
+        </div>
+        <div>
+          <div id="kpi-citizens" style="font-size:1.4rem;font-weight:800;letter-spacing:-1px">4</div>
+          <div style="font-size:0.78rem;color:var(--text-muted);font-weight:500">Citizens</div>
+        </div>
+      </div>
+      <div class="sc-card" style="padding:16px 20px;display:flex;align-items:center;gap:14px">
+        <div style="width:42px;height:42px;border-radius:10px;background:rgba(16,185,129,0.12);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#059669">
+          <i class="bi bi-person-check"></i>
+        </div>
+        <div>
+          <div id="kpi-active" style="font-size:1.4rem;font-weight:800;letter-spacing:-1px">5</div>
+          <div style="font-size:0.78rem;color:var(--text-muted);font-weight:500">Active</div>
+        </div>
+      </div>
+      <div class="sc-card" style="padding:16px 20px;display:flex;align-items:center;gap:14px">
+        <div style="width:42px;height:42px;border-radius:10px;background:rgba(239,68,68,0.12);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#dc2626">
+          <i class="bi bi-person-x"></i>
+        </div>
+        <div>
+          <div id="kpi-inactive" style="font-size:1.4rem;font-weight:800;letter-spacing:-1px">1</div>
+          <div style="font-size:0.78rem;color:var(--text-muted);font-weight:500">Inactive</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar">
+      <div class="search-wrap" style="flex:1;min-width:200px">
+        <i class="bi bi-search"></i>
+        <input type="text" id="user-search" class="sc-input" placeholder="Search name, email, ID…" style="width:100%" />
+      </div>
+      <select id="user-role-filter" class="sc-input sc-select">
+        <option value="">All Roles</option>
+        <option value="Admin">Admin</option>
+        <option value="Citizen">Citizen</option>
+      </select>
+      <span class="text-muted" id="users-count" style="font-size:0.85rem;white-space:nowrap;align-self:center">— users</span>
+    </div>
+
+    <div class="sc-card">
+      <div id="users-table-wrap" style="position:relative;min-height:200px">
+        <div class="sc-table-wrapper">
+          <table class="sc-table">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Joined</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody">
+              <tr><td colspan="6"><div class="empty-state"><i class="bi bi-hourglass-split"></i>Loading users…</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- ────────────────────────────────────────────
+     ADD / EDIT USER MODAL
+─────────────────────────────────────────────── -->
+<div class="sc-modal-backdrop" id="user-modal">
+  <div class="sc-modal" style="max-width:500px">
+    <div class="sc-modal-header">
+      <h5 id="user-modal-title">Add New User</h5>
+      <button class="sc-modal-close" onclick="SC.closeModal('user-modal')"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="sc-modal-body">
+      <form id="user-form" onsubmit="return false">
+
+        <div class="form-group" style="animation-delay:.02s">
+          <label for="user-name">Full Name *</label>
+          <input type="text" id="user-name" class="sc-input" placeholder="e.g. Sarah Johnson" style="width:100%" required />
+        </div>
+
+        <div class="form-group" style="animation-delay:.04s">
+          <label for="user-email">Email Address *</label>
+          <input type="email" id="user-email" class="sc-input" placeholder="user@smartcity.gov" style="width:100%" required />
+        </div>
+
+        <div id="user-password-group" class="form-group" style="animation-delay:.06s">
+          <label for="user-password">Password</label>
+          <input type="password" id="user-password" class="sc-input" placeholder="Min 8 characters" style="width:100%" />
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="form-group" style="animation-delay:.08s">
+            <label for="user-role">Role</label>
+            <select id="user-role" class="sc-input sc-select" style="width:100%">
+              <option value="Citizen">🧑‍🤝‍🧑 Citizen</option>
+              <option value="Admin">👑 Admin</option>
+            </select>
+          </div>
+          <div class="form-group" style="animation-delay:.10s">
+            <label for="user-status">Status</label>
+            <select id="user-status" class="sc-input sc-select" style="width:100%">
+              <option value="Active">✅ Active</option>
+              <option value="Inactive">⏸️ Inactive</option>
+            </select>
+          </div>
+        </div>
+
+      </form>
+    </div>
+    <div class="sc-modal-footer">
+      <button class="sc-btn sc-btn-ghost" onclick="SC.closeModal('user-modal')">Cancel</button>
+      <button class="sc-btn sc-btn-primary" id="save-user-btn" onclick="saveUser()">
+        <i class="bi bi-check-lg"></i> Save User
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE USER MODAL -->
+<div class="sc-modal-backdrop" id="delete-user-modal">
+  <div class="sc-modal" style="max-width:420px">
+    <div class="sc-modal-header">
+      <h5 style="color:var(--danger)"><i class="bi bi-person-x-fill"></i> Remove User</h5>
+      <button class="sc-modal-close" onclick="SC.closeModal('delete-user-modal')"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="sc-modal-body">
+      <p style="color:var(--text-muted);line-height:1.6">
+        Are you sure you want to remove user
+        <strong id="delete-user-name" style="color:var(--danger)">—</strong>?
+        Their account and access will be permanently revoked.
+      </p>
+    </div>
+    <div class="sc-modal-footer">
+      <button class="sc-btn sc-btn-ghost" onclick="SC.closeModal('delete-user-modal')">Cancel</button>
+      <button class="sc-btn sc-btn-danger" id="confirm-delete-user-btn" onclick="confirmDeleteUser()">
+        <i class="bi bi-person-x-fill"></i> Remove User
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js?v=14"></script>
+<script src="js/users.js?v=14"></script>
+</body>
+</html>

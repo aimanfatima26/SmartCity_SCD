@@ -1,0 +1,122 @@
+\doxysection{Smart\+City.\+API.\+Services.\+Setting\+Service Class Reference}
+\hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_setting_service}{}\label{class_smart_city_1_1_a_p_i_1_1_services_1_1_setting_service}\index{SmartCity.API.Services.SettingService@{SmartCity.API.Services.SettingService}}
+
+
+Implements the logic for managing system-\/wide configuration parameters. These settings control application behavior like priority thresholds and email alerts.  
+
+
+Inheritance diagram for Smart\+City.\+API.\+Services.\+Setting\+Service:\+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_smart_city_1_1_a_p_i_1_1_services_1_1_setting_service}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_setting_service_abf041306b39e9a294f28a1db0a74359a}{Setting\+Service}} (Application\+Db\+Context db, IMapper mapper)
+\begin{DoxyCompactList}\small\item\em Initializes a new instance of the Setting\+Service class. \end{DoxyCompactList}\item 
+async Task$<$ IEnumerable$<$ Setting\+Dto $>$ $>$ \doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_setting_service_a8dcf8ffb7f85e366e5ddd926e0ff3159}{Get\+All\+Settings\+Async}} ()
+\begin{DoxyCompactList}\small\item\em Retrieves a complete alphabetical list of all system settings. \end{DoxyCompactList}\item 
+async Task$<$ Setting\+Dto?$>$ \doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_setting_service_a9a9db84292124feb28104751cc0c3c1c}{Get\+Setting\+By\+Key\+Async}} (string key)
+\begin{DoxyCompactList}\small\item\em Retrieves the current value and metadata of a specific setting key. \end{DoxyCompactList}\item 
+async Task$<$ Setting\+Dto?$>$ \doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_setting_service_aa79d0b9291b92f87e8124909c5790ad7}{Update\+Setting\+Async}} (string key, Update\+Setting\+Request request)
+\begin{DoxyCompactList}\small\item\em Updates the value of a specific setting and refreshes the \textquotesingle{}Last Updated\textquotesingle{} timestamp. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implements the logic for managing system-\/wide configuration parameters. These settings control application behavior like priority thresholds and email alerts. 
+
+\label{class_smart_city_1_1_a_p_i_1_1_services_1_1_setting_service_doc-constructors}
+\Hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_setting_service_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_setting_service_abf041306b39e9a294f28a1db0a74359a}\index{SmartCity.API.Services.SettingService@{SmartCity.API.Services.SettingService}!SettingService@{SettingService}}
+\index{SettingService@{SettingService}!SmartCity.API.Services.SettingService@{SmartCity.API.Services.SettingService}}
+\doxysubsubsection{\texorpdfstring{SettingService()}{SettingService()}}
+{\footnotesize\ttfamily \label{class_smart_city_1_1_a_p_i_1_1_services_1_1_setting_service_abf041306b39e9a294f28a1db0a74359a} 
+Smart\+City.\+API.\+Services.\+Setting\+Service.\+Setting\+Service (\begin{DoxyParamCaption}\item[{Application\+Db\+Context}]{db}{, }\item[{IMapper}]{mapper}{}\end{DoxyParamCaption})}
+
+
+
+Initializes a new instance of the Setting\+Service class. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em db} & The database context for settings storage.\\
+\hline
+{\em mapper} & The mapper for DTO conversions.\\
+\hline
+\end{DoxyParams}
+
+
+\label{class_smart_city_1_1_a_p_i_1_1_services_1_1_setting_service_doc-func-members}
+\Hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_setting_service_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_setting_service_a8dcf8ffb7f85e366e5ddd926e0ff3159}\index{SmartCity.API.Services.SettingService@{SmartCity.API.Services.SettingService}!GetAllSettingsAsync@{GetAllSettingsAsync}}
+\index{GetAllSettingsAsync@{GetAllSettingsAsync}!SmartCity.API.Services.SettingService@{SmartCity.API.Services.SettingService}}
+\doxysubsubsection{\texorpdfstring{GetAllSettingsAsync()}{GetAllSettingsAsync()}}
+{\footnotesize\ttfamily \label{class_smart_city_1_1_a_p_i_1_1_services_1_1_setting_service_a8dcf8ffb7f85e366e5ddd926e0ff3159} 
+async Task$<$ IEnumerable$<$ Setting\+Dto $>$ $>$ Smart\+City.\+API.\+Services.\+Setting\+Service.\+Get\+All\+Settings\+Async (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Retrieves a complete alphabetical list of all system settings. 
+
+\begin{DoxyReturn}{Returns}
+A collection of settings.
+\end{DoxyReturn}
+
+
+Implements \doxymbox{\hyperlink{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_setting_service_aa9e02b8e3da235557b54929c72bdf4a4}{Smart\+City.\+API.\+Services.\+ISetting\+Service}}.
+
+\Hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_setting_service_a9a9db84292124feb28104751cc0c3c1c}\index{SmartCity.API.Services.SettingService@{SmartCity.API.Services.SettingService}!GetSettingByKeyAsync@{GetSettingByKeyAsync}}
+\index{GetSettingByKeyAsync@{GetSettingByKeyAsync}!SmartCity.API.Services.SettingService@{SmartCity.API.Services.SettingService}}
+\doxysubsubsection{\texorpdfstring{GetSettingByKeyAsync()}{GetSettingByKeyAsync()}}
+{\footnotesize\ttfamily \label{class_smart_city_1_1_a_p_i_1_1_services_1_1_setting_service_a9a9db84292124feb28104751cc0c3c1c} 
+async Task$<$ Setting\+Dto?$>$ Smart\+City.\+API.\+Services.\+Setting\+Service.\+Get\+Setting\+By\+Key\+Async (\begin{DoxyParamCaption}\item[{string}]{key}{}\end{DoxyParamCaption})}
+
+
+
+Retrieves the current value and metadata of a specific setting key. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The unique key name (e.\+g., \textquotesingle{}System\+Name\textquotesingle{}).\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The setting details or null if missing.
+\end{DoxyReturn}
+
+
+Implements \doxymbox{\hyperlink{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_setting_service_acf41f608ff9a063c182fcd7d70183e73}{Smart\+City.\+API.\+Services.\+ISetting\+Service}}.
+
+\Hypertarget{class_smart_city_1_1_a_p_i_1_1_services_1_1_setting_service_aa79d0b9291b92f87e8124909c5790ad7}\index{SmartCity.API.Services.SettingService@{SmartCity.API.Services.SettingService}!UpdateSettingAsync@{UpdateSettingAsync}}
+\index{UpdateSettingAsync@{UpdateSettingAsync}!SmartCity.API.Services.SettingService@{SmartCity.API.Services.SettingService}}
+\doxysubsubsection{\texorpdfstring{UpdateSettingAsync()}{UpdateSettingAsync()}}
+{\footnotesize\ttfamily \label{class_smart_city_1_1_a_p_i_1_1_services_1_1_setting_service_aa79d0b9291b92f87e8124909c5790ad7} 
+async Task$<$ Setting\+Dto?$>$ Smart\+City.\+API.\+Services.\+Setting\+Service.\+Update\+Setting\+Async (\begin{DoxyParamCaption}\item[{string}]{key}{, }\item[{Update\+Setting\+Request}]{request}{}\end{DoxyParamCaption})}
+
+
+
+Updates the value of a specific setting and refreshes the \textquotesingle{}Last Updated\textquotesingle{} timestamp. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The key of the setting to modify.\\
+\hline
+{\em request} & The request object containing the new value.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The updated setting record.
+\end{DoxyReturn}
+
+
+Implements \doxymbox{\hyperlink{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_setting_service_ac51a1badbbb0fc41aefd1fc354b7310e}{Smart\+City.\+API.\+Services.\+ISetting\+Service}}.
+
+
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{_setting_service_8cs}{Setting\+Service.\+cs}}\end{DoxyCompactItemize}

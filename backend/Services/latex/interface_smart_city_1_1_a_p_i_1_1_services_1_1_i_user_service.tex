@@ -1,0 +1,146 @@
+\doxysection{Smart\+City.\+API.\+Services.\+IUser\+Service Interface Reference}
+\hypertarget{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_user_service}{}\label{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_user_service}\index{SmartCity.API.Services.IUserService@{SmartCity.API.Services.IUserService}}
+
+
+Defines the contract for administrative user management services.  
+
+
+Inheritance diagram for Smart\+City.\+API.\+Services.\+IUser\+Service:\+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_user_service}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+Task$<$ IEnumerable$<$ User\+Dto $>$ $>$ \doxymbox{\hyperlink{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_user_service_a7efde26788b4b7dca68690b0daca9866}{Get\+All\+Users\+Async}} ()
+\begin{DoxyCompactList}\small\item\em Retrieves a complete list of all users registered in the system. \end{DoxyCompactList}\item 
+Task$<$ User\+Dto?$>$ \doxymbox{\hyperlink{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_user_service_a2432e05191a99a4532a363458f0f622f}{Get\+User\+By\+Id\+Async}} (Guid id)
+\begin{DoxyCompactList}\small\item\em Finds a specific user by their unique identifier. \end{DoxyCompactList}\item 
+Task$<$ User\+Dto?$>$ \doxymbox{\hyperlink{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_user_service_a28601a82e9c4f3437efb15d105290e31}{Create\+User\+Async}} (Create\+User\+Request request)
+\begin{DoxyCompactList}\small\item\em Manually creates a new user account (Admin use case). \end{DoxyCompactList}\item 
+Task$<$ User\+Dto?$>$ \doxymbox{\hyperlink{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_user_service_a6265f80c33a3e778686f7774bce0df86}{Update\+User\+Async}} (Guid id, Update\+User\+Request request)
+\begin{DoxyCompactList}\small\item\em Updates an existing user\textquotesingle{}s profile or account status. \end{DoxyCompactList}\item 
+Task$<$ bool $>$ \doxymbox{\hyperlink{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_user_service_aefa9728ff2b2bf1b53afc56b23722329}{Delete\+User\+Async}} (Guid id)
+\begin{DoxyCompactList}\small\item\em Permanently removes a user account from the system. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Defines the contract for administrative user management services. 
+
+\label{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_user_service_doc-func-members}
+\Hypertarget{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_user_service_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_user_service_a28601a82e9c4f3437efb15d105290e31}\index{SmartCity.API.Services.IUserService@{SmartCity.API.Services.IUserService}!CreateUserAsync@{CreateUserAsync}}
+\index{CreateUserAsync@{CreateUserAsync}!SmartCity.API.Services.IUserService@{SmartCity.API.Services.IUserService}}
+\doxysubsubsection{\texorpdfstring{CreateUserAsync()}{CreateUserAsync()}}
+{\footnotesize\ttfamily \label{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_user_service_a28601a82e9c4f3437efb15d105290e31} 
+Task$<$ User\+Dto?$>$ Smart\+City.\+API.\+Services.\+IUser\+Service.\+Create\+User\+Async (\begin{DoxyParamCaption}\item[{Create\+User\+Request}]{request}{}\end{DoxyParamCaption})}
+
+
+
+Manually creates a new user account (Admin use case). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em request} & The data for the new user account.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The created User\+Dto; or null if the email is taken.
+\end{DoxyReturn}
+
+
+Implemented in \doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_user_service_ad3ca5567099eb24335a9dbe266a3d4ba}{Smart\+City.\+API.\+Services.\+User\+Service}}.
+
+\Hypertarget{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_user_service_aefa9728ff2b2bf1b53afc56b23722329}\index{SmartCity.API.Services.IUserService@{SmartCity.API.Services.IUserService}!DeleteUserAsync@{DeleteUserAsync}}
+\index{DeleteUserAsync@{DeleteUserAsync}!SmartCity.API.Services.IUserService@{SmartCity.API.Services.IUserService}}
+\doxysubsubsection{\texorpdfstring{DeleteUserAsync()}{DeleteUserAsync()}}
+{\footnotesize\ttfamily \label{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_user_service_aefa9728ff2b2bf1b53afc56b23722329} 
+Task$<$ bool $>$ Smart\+City.\+API.\+Services.\+IUser\+Service.\+Delete\+User\+Async (\begin{DoxyParamCaption}\item[{Guid}]{id}{}\end{DoxyParamCaption})}
+
+
+
+Permanently removes a user account from the system. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & The unique ID of the user to delete.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if deleted; false if not found.
+\end{DoxyReturn}
+
+
+Implemented in \doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_user_service_aea883bfba7a1b6b01265ac8ccac8d426}{Smart\+City.\+API.\+Services.\+User\+Service}}.
+
+\Hypertarget{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_user_service_a7efde26788b4b7dca68690b0daca9866}\index{SmartCity.API.Services.IUserService@{SmartCity.API.Services.IUserService}!GetAllUsersAsync@{GetAllUsersAsync}}
+\index{GetAllUsersAsync@{GetAllUsersAsync}!SmartCity.API.Services.IUserService@{SmartCity.API.Services.IUserService}}
+\doxysubsubsection{\texorpdfstring{GetAllUsersAsync()}{GetAllUsersAsync()}}
+{\footnotesize\ttfamily \label{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_user_service_a7efde26788b4b7dca68690b0daca9866} 
+Task$<$ IEnumerable$<$ User\+Dto $>$ $>$ Smart\+City.\+API.\+Services.\+IUser\+Service.\+Get\+All\+Users\+Async (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Retrieves a complete list of all users registered in the system. 
+
+\begin{DoxyReturn}{Returns}
+A collection of User\+Dto objects.
+\end{DoxyReturn}
+
+
+Implemented in \doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_user_service_ad125b097d66b668fa5441124fe607afd}{Smart\+City.\+API.\+Services.\+User\+Service}}.
+
+\Hypertarget{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_user_service_a2432e05191a99a4532a363458f0f622f}\index{SmartCity.API.Services.IUserService@{SmartCity.API.Services.IUserService}!GetUserByIdAsync@{GetUserByIdAsync}}
+\index{GetUserByIdAsync@{GetUserByIdAsync}!SmartCity.API.Services.IUserService@{SmartCity.API.Services.IUserService}}
+\doxysubsubsection{\texorpdfstring{GetUserByIdAsync()}{GetUserByIdAsync()}}
+{\footnotesize\ttfamily \label{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_user_service_a2432e05191a99a4532a363458f0f622f} 
+Task$<$ User\+Dto?$>$ Smart\+City.\+API.\+Services.\+IUser\+Service.\+Get\+User\+By\+Id\+Async (\begin{DoxyParamCaption}\item[{Guid}]{id}{}\end{DoxyParamCaption})}
+
+
+
+Finds a specific user by their unique identifier. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & The GUID of the user.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The User\+Dto if found; otherwise, null.
+\end{DoxyReturn}
+
+
+Implemented in \doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_user_service_aa429b63e142ed64b6bd809af5da58d85}{Smart\+City.\+API.\+Services.\+User\+Service}}.
+
+\Hypertarget{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_user_service_a6265f80c33a3e778686f7774bce0df86}\index{SmartCity.API.Services.IUserService@{SmartCity.API.Services.IUserService}!UpdateUserAsync@{UpdateUserAsync}}
+\index{UpdateUserAsync@{UpdateUserAsync}!SmartCity.API.Services.IUserService@{SmartCity.API.Services.IUserService}}
+\doxysubsubsection{\texorpdfstring{UpdateUserAsync()}{UpdateUserAsync()}}
+{\footnotesize\ttfamily \label{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_user_service_a6265f80c33a3e778686f7774bce0df86} 
+Task$<$ User\+Dto?$>$ Smart\+City.\+API.\+Services.\+IUser\+Service.\+Update\+User\+Async (\begin{DoxyParamCaption}\item[{Guid}]{id}{, }\item[{Update\+User\+Request}]{request}{}\end{DoxyParamCaption})}
+
+
+
+Updates an existing user\textquotesingle{}s profile or account status. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & The ID of the user to update.\\
+\hline
+{\em request} & The updated data fields.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The updated User\+Dto; or null if the user doesn\textquotesingle{}t exist.
+\end{DoxyReturn}
+
+
+Implemented in \doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_user_service_ae0c5d8b7b22a6f547008fba8a857fc86}{Smart\+City.\+API.\+Services.\+User\+Service}}.
+
+
+
+The documentation for this interface was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{_i_user_service_8cs}{IUser\+Service.\+cs}}\end{DoxyCompactItemize}

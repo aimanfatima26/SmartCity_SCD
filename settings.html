@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — SmartCity IMS</title>
+  <meta name="description" content="Smart City Issue Management System — Settings" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .settings-section {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .settings-section-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .settings-section-header .section-icon {
+      width: 34px; height: 34px;
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem;
+    }
+    .settings-section-body { padding: 24px; }
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .toggle-switch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .toggle-switch:last-child { border-bottom: none; padding-bottom: 0; }
+    .toggle-label { font-size: 0.9rem; font-weight: 500; }
+    .toggle-desc  { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px; height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; inset: 0;
+      background: var(--border);
+      border-radius: 24px;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+    .slider::before {
+      content: '';
+      position: absolute;
+      height: 18px; width: 18px;
+      left: 3px; bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform var(--transition);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+    .switch input:checked + .slider { background: var(--primary); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+
+    /* Save success indicator */
+    .save-indicator {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 16px;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      border-radius: var(--radius-sm);
+      font-size: 0.87rem; font-weight: 600;
+      opacity: 0; transform: translateY(-8px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      pointer-events: none;
+    }
+    .save-indicator.show { opacity: 1; transform: translateY(0); pointer-events: all; }
+  </style>
+</head>
+<body class="is-loading">
+<script src="js/auth.js"></script>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="bi bi-building-gear"></i></div>
+    <div class="brand-text">
+      <span class="brand-name">SmartCity IMS</span>
+      <span class="brand-sub">Admin Panel v2.0</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main Menu</div>
+    <a class="nav-item" href="index.html"    data-page="index.html"    data-tooltip="Dashboard"><div class="nav-icon"><i class="bi bi-speedometer2"></i></div><span class="nav-label">Dashboard</span></a>
+    <a class="nav-item" href="issues.html"   data-page="issues.html"   data-tooltip="Issues">  <div class="nav-icon"><i class="bi bi-exclamation-triangle"></i></div><span class="nav-label">Issues</span><span class="nav-badge" id="sidebar-issues-badge" style="display:none"></span></a>
+    <a class="nav-item" href="users.html"    data-page="users.html"    data-tooltip="Users">   <div class="nav-icon"><i class="bi bi-people"></i></div><span class="nav-label">Users</span></a>
+    <div class="nav-section-label">Analytics</div>
+    <a class="nav-item" href="index.html#charts" data-tooltip="Analytics"><div class="nav-icon"><i class="bi bi-bar-chart-line"></i></div><span class="nav-label">Analytics</span></a>
+    <div class="nav-section-label">System</div>
+    <a class="nav-item" href="settings.html" data-page="settings.html" data-tooltip="Settings"><div class="nav-icon"><i class="bi bi-gear"></i></div><span class="nav-label">Settings</span></a>
+  </nav>
+  <div class="sidebar-footer">
+    <img src="https://i.pravatar.cc/40?img=1" alt="Admin" class="admin-avatar" />
+    <div class="admin-info"><div class="admin-name">Ahmed Al-Rashid</div><div class="admin-role">Super Admin</div></div>
+  </div>
+</aside>
+
+<!-- Navbar -->
+<header class="top-navbar" id="top-navbar">
+  <button class="navbar-toggle" id="sidebar-toggle"><i class="bi bi-list"></i></button>
+  <div class="navbar-search"><i class="bi bi-search"></i><input type="text" placeholder="Search settings…" /></div>
+  <div class="navbar-spacer"></div>
+  <div class="navbar-actions">
+    <button class="nav-action-btn" id="theme-toggle" onclick="SC.toggleTheme()" title="Toggle Theme"><i class="bi bi-moon-fill"></i></button>
+    <button class="nav-action-btn" title="Notifications"><i class="bi bi-bell"></i><span class="notif-dot"></span></button>
+    <div class="navbar-profile">
+      <img src="https://i.pravatar.cc/40?img=1" alt="Admin Profile" />
+      <div><div class="profile-name" id="nav-profile-name">Admin</div><div class="profile-role" id="nav-profile-role">Portal Access</div></div>
+    </div>
+    <button class="sc-btn sc-btn-sm sc-btn-danger" style="padding:6px 12px" title="Logout" onclick="Auth.logout()"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</header>
+
+<!-- Main -->
+<main class="main-content" id="main-content">
+  <div class="page-container">
+
+    <div class="page-header" style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <div>
+        <h1><i class="bi bi-gear"></i> System Settings</h1>
+        <p>Configure system defaults, alerting rules, and operational thresholds</p>
+      </div>
+      <div class="save-indicator" id="save-indicator">
+        <i class="bi bi-check-circle-fill"></i> Settings saved successfully!
+      </div>
+    </div>
+
+    <form id="settings-form">
+
+      <!-- ── General ─────────────────────────── -->
+      <div class="settings-section">
+        <div class="settings-section-header">
+          <div class="section-icon" style="background:rgba(37,99,235,0.12);color:var(--primary)">
+            <i class="bi bi-sliders"></i>
+          </div>
+          <div>
+            <div style="font-weight:700;font-size:0.97rem">General Configuration</div>
+            <div style="font-size:0.78rem;color:var(--text-muted)">Basic system identity and regional settings</div>
+          </div>
+        </div>
+        <div class="settings-section-body">
+          <div class="settings-grid">
+            <div class="form-group">
+              <label for="s-system-name">System Name</label>
+              <input type="text" id="s-system-name" class="sc-input" style="width:100%" placeholder="SmartCity IMS" />
+            </div>
+            <div class="form-group">
+              <label for="s-timezone">Timezone</label>
+              <select id="s-timezone" class="sc-input sc-select" style="width:100%">
+                <option value="Asia/Karachi">Asia/Karachi (PKT, UTC+5)</option>
+                <option value="UTC">UTC</option>
+                <option value="America/New_York">America/New_York</option>
+                <option value="Europe/London">Europe/London</option>
+                <option value="Asia/Dubai">Asia/Dubai</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Issue Defaults ──────────────────── -->
+      <div class="settings-section">
+        <div class="settings-section-header">
+          <div class="section-icon" style="background:rgba(245,158,11,0.12);color:var(--warning)">
+            <i class="bi bi-exclamation-triangle"></i>
+          </div>
+          <div>
+            <div style="font-weight:700;font-size:0.97rem">Issue Defaults & Thresholds</div>
+            <div style="font-size:0.78rem;color:var(--text-muted)">Configure default priorities, statuses, and alert thresholds</div>
+          </div>
+        </div>
+        <div class="settings-section-body">
+          <div class="settings-grid">
+            <div class="form-group">
+              <label for="s-default-priority">Default Priority</label>
+              <select id="s-default-priority" class="sc-input sc-select" style="width:100%">
+                <option value="Low">🟢 Low</option>
+                <option value="Medium">🟡 Medium</option>
+                <option value="High">🔴 High</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="s-default-status">Default Status</label>
+              <select id="s-default-status" class="sc-input sc-select" style="width:100%">
+                <option value="Pending">⏳ Pending</option>
+                <option value="In Progress">🔧 In Progress</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="s-high-threshold">High Priority Alert Threshold</label>
+              <input type="number" id="s-high-threshold" class="sc-input" style="width:100%"
+                     min="1" max="100" placeholder="3"
+                     title="Number of high-priority issues that triggers the dashboard alert" />
+              <span style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;display:block">
+                Alert fires when high-priority count exceeds this value
+              </span>
+            </div>
+            <div class="form-group">
+              <label for="s-auto-resolve-days">Auto-resolve After (days)</label>
+              <input type="number" id="s-auto-resolve-days" class="sc-input" style="width:100%"
+                     min="1" max="365" placeholder="30" />
+              <span style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;display:block">
+                Automatically mark resolved if no updates after N days
+              </span>
+            </div>
+            <div class="form-group">
+              <label for="s-max-open-issues">Max Open Issues Limit</label>
+              <input type="number" id="s-max-open-issues" class="sc-input" style="width:100%"
+                     min="1" placeholder="200" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Notifications ───────────────────── -->
+      <div class="settings-section">
+        <div class="settings-section-header">
+          <div class="section-icon" style="background:rgba(16,185,129,0.12);color:var(--success)">
+            <i class="bi bi-bell-fill"></i>
+          </div>
+          <div>
+            <div style="font-weight:700;font-size:0.97rem">Notification & Alerts</div>
+            <div style="font-size:0.78rem;color:var(--text-muted)">Configure email, SMS, and system alert routing</div>
+          </div>
+        </div>
+        <div class="settings-section-body">
+          <div class="form-group" style="max-width:400px">
+            <label for="s-alert-email">Alert Email Address</label>
+            <input type="email" id="s-alert-email" class="sc-input" style="width:100%"
+                   placeholder="admin@smartcity.gov" />
+          </div>
+          <div class="toggle-switch">
+            <div>
+              <div class="toggle-label"><i class="bi bi-envelope-fill" style="color:var(--primary)"></i> Email Alerts</div>
+              <div class="toggle-desc">Send email notifications for high-priority issues</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="s-enable-email-alerts" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="toggle-switch">
+            <div>
+              <div class="toggle-label"><i class="bi bi-phone-fill" style="color:var(--success)"></i> SMS Alerts</div>
+              <div class="toggle-desc">Send SMS notifications for critical threshold breaches</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="s-enable-sms-alerts" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Actions ─────────────────────────── -->
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button type="submit" class="sc-btn sc-btn-primary" id="save-settings-btn">
+          <i class="bi bi-floppy2-fill"></i> Save Settings
+        </button>
+        <button type="button" class="sc-btn sc-btn-ghost" onclick="resetSettings()">
+          <i class="bi bi-arrow-counterclockwise"></i> Reset Defaults
+        </button>
+      </div>
+
+    </form>
+  </div>
+</main>
+
+<script src="js/app.js?v=14"></script>
+<script src="js/settings.js?v=14"></script>
+</body>
+</html>

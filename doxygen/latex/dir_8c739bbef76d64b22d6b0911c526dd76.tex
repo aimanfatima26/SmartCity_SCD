@@ -1,0 +1,88 @@
+\doxysection{D:\+/\+antigrav/\+smartcity/\+backend Directory Reference}
+\hypertarget{dir_8c739bbef76d64b22d6b0911c526dd76}{}\label{dir_8c739bbef76d64b22d6b0911c526dd76}\index{D:/antigrav/smartcity/backend Directory Reference@{D:/antigrav/smartcity/backend Directory Reference}}
+\doxysubsubsection*{Files}
+\begin{DoxyCompactItemize}
+\item 
+file \doxymbox{\hyperlink{_program_8cs}{Program.\+cs}}
+\begin{DoxyCompactList}\small\item\em Entry point and configuration for the Smart City Issue Management API. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\hypertarget{dir_8c739bbef76d64b22d6b0911c526dd76_autotoc_md0}{}\doxysubsection{\texorpdfstring{🏙️ Smart City Issue Management — ASP.\+NET Core API}{🏙️ Smart City Issue Management — ASP.\+NET Core API}}\label{dir_8c739bbef76d64b22d6b0911c526dd76_autotoc_md0}
+A complete, Visual Studio-\/ready backend for a Smart City Management system. Includes JWT authentication, Role-\/based access control, Issue tracking, and Dashboard analytics.\hypertarget{dir_8c739bbef76d64b22d6b0911c526dd76_autotoc_md1}{}\doxysubsection{\texorpdfstring{🚀 Quick Start (Visual Studio 2022/\+2025)}{🚀 Quick Start (Visual Studio 2022/\+2025)}}\label{dir_8c739bbef76d64b22d6b0911c526dd76_autotoc_md1}
+
+\begin{DoxyEnumerate}
+\item {\bfseries{Open the Project}}:\+ Double-\/click the {\ttfamily .csproj} or open the folder in Visual Studio.
+\item {\bfseries{Restore Packages}}:\+ Visual Studio should automatically restore Nu\+Get packages. If not, right-\/click the Solution and select {\bfseries{Restore Nu\+Get Packages}}.
+\item {\bfseries{Database Setup}}:\+
+\begin{DoxyItemize}
+\item The project uses {\bfseries{SQL Server Local\+DB}} by default ({\ttfamily (localdb)\textbackslash{}MSSQLLocal\+DB}).
+\item Run the following command in the {\bfseries{Package Manager Console}}:\+ 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Update-\/Database}
+
+\end{DoxyCode}
+
+\item {\itshape Note:\+ {\ttfamily \doxylink{_program_8cs}{Program.\+cs}} is configured to run {\ttfamily db.\+Database.\+Migrate()} on startup, so it may create the DB automatically just by running the app.}
+\end{DoxyItemize}
+\item {\bfseries{Run}}:\+ Press {\ttfamily F5} or click the Play button.
+\item {\bfseries{Explore}}:\+ The browser will open to {\ttfamily /\+swagger}.
+\end{DoxyEnumerate}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_8c739bbef76d64b22d6b0911c526dd76_autotoc_md3}{}\doxysubsection{\texorpdfstring{🔐 Seeded Credentials}{🔐 Seeded Credentials}}\label{dir_8c739bbef76d64b22d6b0911c526dd76_autotoc_md3}
+
+\begin{DoxyTable}{3}{}{}{1}
+\SetCell{bg=\tableheadbgcolor,font=\bfseries}Role  &\SetCell{bg=\tableheadbgcolor,font=\bfseries}Email  &\SetCell{bg=\tableheadbgcolor,font=\bfseries}Password  \\
+{\bfseries{Admin}}  &{\ttfamily admin@example.\+com}  &{\ttfamily Admin@123}  \\
+\end{DoxyTable}
+
+
+\DoxyHorRuler{0}
+\hypertarget{dir_8c739bbef76d64b22d6b0911c526dd76_autotoc_md5}{}\doxysubsection{\texorpdfstring{🛠️ Key Features}{🛠️ Key Features}}\label{dir_8c739bbef76d64b22d6b0911c526dd76_autotoc_md5}
+
+\begin{DoxyItemize}
+\item {\bfseries{JWT Auth}}:\+ Secure login returning a token with claims for ID, Name, and Role.
+\item {\bfseries{Roles}}:\+
+\begin{DoxyItemize}
+\item {\ttfamily Admin}:\+ Full CRUD on Users, Issues, and System Settings.
+\item {\ttfamily Staff}:\+ CRUD on Issues, view Dashboard.
+\end{DoxyItemize}
+\item {\bfseries{Issue Management}}:\+
+\begin{DoxyItemize}
+\item Filter by {\ttfamily Status}, {\ttfamily Priority}, or {\ttfamily Area}.
+\item Full-\/text search on {\ttfamily Title} and {\ttfamily Description}.
+\end{DoxyItemize}
+\item {\bfseries{Analytics Dashboard}}:\+
+\begin{DoxyItemize}
+\item KPI summaries (Total, Resolved \%, High-\/\+Priority).
+\item Top 5 areas by severity.
+\item 7-\/day trend data (ready for Chart.\+js).
+\end{DoxyItemize}
+\item {\bfseries{Auto\+Mapper}}:\+ Clean separation between Database Entities and API DTOs.
+\item {\bfseries{Password Hashing}}:\+ Securely hashed using {\bfseries{BCrypt}}.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_8c739bbef76d64b22d6b0911c526dd76_autotoc_md7}{}\doxysubsection{\texorpdfstring{📁 Project Structure}{📁 Project Structure}}\label{dir_8c739bbef76d64b22d6b0911c526dd76_autotoc_md7}
+
+\begin{DoxyItemize}
+\item {\ttfamily Controllers/\+}:\+ API Endpoints.
+\item {\ttfamily Services/\+}:\+ Business logic layer.
+\item {\ttfamily Models/\+}:\+ Entity Framework database models.
+\item {\ttfamily Data/\+}:\+ DB Context and Seed data.
+\item {\ttfamily DTOs/\+}:\+ Data Transfer Objects for requests/\+responses.
+\item {\ttfamily Mappings/\+}:\+ Auto\+Mapper profiles.
+\item {\ttfamily Properties/\+}:\+ Launch settings (Swagger defaults).
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{dir_8c739bbef76d64b22d6b0911c526dd76_autotoc_md9}{}\doxysubsection{\texorpdfstring{🧪 Testing with Swagger}{🧪 Testing with Swagger}}\label{dir_8c739bbef76d64b22d6b0911c526dd76_autotoc_md9}
+
+\begin{DoxyEnumerate}
+\item Login via {\ttfamily POST /\+api/\+auth/\+login} using the Admin credentials above.
+\item Copy the {\ttfamily Token} from the response.
+\item Click the {\bfseries{Authorize}} button at the top of the Swagger page.
+\item Type {\ttfamily Bearer } followed by the token (e.\+g., {\ttfamily Bearer ey\+Jhb\+Gci...}).
+\item You can now call protected endpoints like {\ttfamily GET /\+api/\+users}. 
+\end{DoxyEnumerate}

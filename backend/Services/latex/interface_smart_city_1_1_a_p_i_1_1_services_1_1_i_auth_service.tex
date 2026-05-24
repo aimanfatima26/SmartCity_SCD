@@ -1,0 +1,77 @@
+\doxysection{Smart\+City.\+API.\+Services.\+IAuth\+Service Interface Reference}
+\hypertarget{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_auth_service}{}\label{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_auth_service}\index{SmartCity.API.Services.IAuthService@{SmartCity.API.Services.IAuthService}}
+
+
+Defines the contract for authentication and user registration services.  
+
+
+Inheritance diagram for Smart\+City.\+API.\+Services.\+IAuth\+Service:\+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_auth_service}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+Task$<$ Token\+Response?$>$ \doxymbox{\hyperlink{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_auth_service_a3808f3389d3df02a363baee6bb9fed72}{Login\+Async}} (Login\+Request request)
+\begin{DoxyCompactList}\small\item\em Validates user credentials and generates a JWT token if successful. \end{DoxyCompactList}\item 
+Task$<$ User\+Dto?$>$ \doxymbox{\hyperlink{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_auth_service_a40323bb96a8f2da8e0a67f5365a04ab0}{Signup\+Async}} (Signup\+Request request)
+\begin{DoxyCompactList}\small\item\em Registers a new citizen user in the system. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Defines the contract for authentication and user registration services. 
+
+\label{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_auth_service_doc-func-members}
+\Hypertarget{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_auth_service_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_auth_service_a3808f3389d3df02a363baee6bb9fed72}\index{SmartCity.API.Services.IAuthService@{SmartCity.API.Services.IAuthService}!LoginAsync@{LoginAsync}}
+\index{LoginAsync@{LoginAsync}!SmartCity.API.Services.IAuthService@{SmartCity.API.Services.IAuthService}}
+\doxysubsubsection{\texorpdfstring{LoginAsync()}{LoginAsync()}}
+{\footnotesize\ttfamily \label{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_auth_service_a3808f3389d3df02a363baee6bb9fed72} 
+Task$<$ Token\+Response?$>$ Smart\+City.\+API.\+Services.\+IAuth\+Service.\+Login\+Async (\begin{DoxyParamCaption}\item[{Login\+Request}]{request}{}\end{DoxyParamCaption})}
+
+
+
+Validates user credentials and generates a JWT token if successful. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em request} & The login credentials (email and password).\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A Token\+Response containing the JWT; or null if authentication fails.
+\end{DoxyReturn}
+
+
+Implemented in \doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_auth_service_a9f728a69780382d19f6bcd1e385aeff0}{Smart\+City.\+API.\+Services.\+Auth\+Service}}.
+
+\Hypertarget{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_auth_service_a40323bb96a8f2da8e0a67f5365a04ab0}\index{SmartCity.API.Services.IAuthService@{SmartCity.API.Services.IAuthService}!SignupAsync@{SignupAsync}}
+\index{SignupAsync@{SignupAsync}!SmartCity.API.Services.IAuthService@{SmartCity.API.Services.IAuthService}}
+\doxysubsubsection{\texorpdfstring{SignupAsync()}{SignupAsync()}}
+{\footnotesize\ttfamily \label{interface_smart_city_1_1_a_p_i_1_1_services_1_1_i_auth_service_a40323bb96a8f2da8e0a67f5365a04ab0} 
+Task$<$ User\+Dto?$>$ Smart\+City.\+API.\+Services.\+IAuth\+Service.\+Signup\+Async (\begin{DoxyParamCaption}\item[{Signup\+Request}]{request}{}\end{DoxyParamCaption})}
+
+
+
+Registers a new citizen user in the system. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em request} & The signup data including name, email, and password.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A User\+Dto representing the new user; or null if the email is already taken.
+\end{DoxyReturn}
+
+
+Implemented in \doxymbox{\hyperlink{class_smart_city_1_1_a_p_i_1_1_services_1_1_auth_service_a149784fb4a47d6cf908cefda4ae7b54a}{Smart\+City.\+API.\+Services.\+Auth\+Service}}.
+
+
+
+The documentation for this interface was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{_i_auth_service_8cs}{IAuth\+Service.\+cs}}\end{DoxyCompactItemize}
